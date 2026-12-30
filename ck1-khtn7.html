@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>ÔN TẬP CUỐI KÌ I – KHTN 7</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --muted-light: #64748b;
+    --border: #d8e0ea;
+    --border-soft: #e5ebf3;
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --primary-bg: #eff6ff;
+    --primary-border: #bfdbfe;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-border: #86efac;
+    --err: #b91c1c;
+    --err-bg: #fef2f2;
+    --err-border: #fca5a5;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.36;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 720px;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+  .hidden { display: none !important; }
+  .nowrap { white-space: nowrap; }
+
+  /* Phân số toán học CSS thuần 100% offline — căn giữa thẳng hàng với dấu = */
+  .math {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 2px 3px;
+    font-size: 0.9em;
+    line-height: 1.08;
+  }
+  .frac .num {
+    border-bottom: 1.35px solid currentColor;
+    padding: 0 3px 1px;
+    text-align: center;
+  }
+  .frac .den {
+    padding: 1px 3px 0;
+    text-align: center;
+  }
+  sub, sup {
+    font-size: 0.72em;
+    line-height: 0;
+  }
+
+  /* ===== TRANG CHỦ ===== */
+  .home-wrap {
+    padding: 14px 14px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .home-header {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 18px 16px 14px;
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .home-title {
+    margin: 0 0 8px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+  }
+  .home-sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.42;
+  }
+  .header-progress {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .mastered-num {
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .btn-reset {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .btn-reset:active {
+    color: var(--err);
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted-light);
+    letter-spacing: 0.04em;
+    margin: 4px 2px -4px;
+  }
+
+  .card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mode-card {
+    appearance: none;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 16px 16px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .mode-card:not(:disabled):active {
+    border-color: var(--primary);
+    background: #fafcff;
+  }
+  .mode-card:disabled {
+    opacity: 0.62;
+    cursor: not-allowed;
+  }
+  .card-badge {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1px;
+  }
+  .card-badge.primary {
+    background: var(--primary-bg);
+    color: var(--primary-dark);
+    border-color: var(--primary-border);
+  }
+  .card-badge.warn {
+    background: var(--err-bg);
+    color: var(--err);
+    border-color: #fecaca;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.28;
+  }
+  .card-desc {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .card-cta {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  /* Thẻ Chương */
+  .chapter-card {
+    appearance: none;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 16px 16px 14px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .chapter-card:active {
+    border-color: var(--primary);
+    background: #fafcff;
+  }
+  .chapter-title {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .chapter-meta {
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .chapter-footer {
+    margin-top: 8px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+  }
+  .chapter-prog-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .chapter-prog-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .chapter-bar-track {
+    width: 100%;
+    max-width: 165px;
+    height: 5px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .chapter-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 0.2s ease;
+  }
+  .chapter-arrow {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    border: 1px solid var(--border-soft);
+    color: #334155;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== MÀN HÌNH LÀM BÀI (CHỐNG PHÌNH KHUNG + GHIM THANH TRÊN & ĐÁY) ===== */
+  .quiz-view {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: 8px 10px 0;
+    gap: 8px;
+  }
+  .topbar-card {
+    position: sticky;
+    top: 6px;
+    z-index: 20;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 8px 10px 8px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .btn-home {
+    appearance: none;
+    border: 1px solid var(--border-soft);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .topbar-mode {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    font-size: 13px;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .stat-pos {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 3px 4px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    color: #334155;
+    font-size: 12.5px;
+    cursor: default;
+  }
+  .stat-pos.jumpable {
+    background: #f8fafc;
+    border-color: var(--border);
+    padding: 3px 8px;
+    color: var(--primary-dark);
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .stat-pos.jumpable:active,
+  .stat-pos.jumpable[aria-expanded="true"] {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+  }
+  .jump-panel {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .jump-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .btn-close-jump {
+    appearance: none;
+    border: 1px solid var(--border-soft);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 7px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .jump-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 46vh;
+    overflow-y: auto;
+    padding-bottom: 2px;
+  }
+  @media (min-width: 560px) {
+    .jump-grid {
+      grid-template-columns: repeat(10, 1fr);
+    }
+  }
+  .jump-item {
+    appearance: none;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .jump-item:active {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+  }
+  .jump-item.is-ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+  .jump-item.is-err {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err);
+  }
+  .jump-item.current {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .stat-score-pill {
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .progress-track {
+    margin-top: 7px;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 0.2s ease;
+  }
+
+  /* Thẻ câu hỏi chính */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 12px 13px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .q-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .q-pill {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .q-status-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+  }
+  .q-status-pill.mastered {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: #bbf7d0;
+  }
+  .q-status-pill.review {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #e2e8f0;
+  }
+
+  .q-text {
+    margin: 0;
+    font-size: 19.5px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--text);
+    text-wrap: pretty;
+  }
+  .q-graph {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 6px 8px 4px;
+    text-align: center;
+  }
+  .q-graph svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    max-height: 175px;
+    display: block;
+    margin: 0 auto;
+  }
+  .q-graph-cap {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .options-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .options-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+  }
+  .opt-btn {
+    appearance: none;
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-size: 16.5px;
+    line-height: 1.30;
+    text-wrap: pretty;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .opt-btn:not(:disabled):active {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-key {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .opt-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 2px;
+  }
+  .opt-mark {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+    padding-left: 4px;
+    white-space: nowrap;
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: #14532d;
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #ffffff;
+  }
+  .opt-btn.correct .opt-mark {
+    color: var(--ok);
+  }
+  .opt-btn.wrong {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: #7f1d1d;
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--err);
+    border-color: var(--err);
+    color: #ffffff;
+  }
+  .opt-btn.wrong .opt-mark {
+    color: var(--err);
+  }
+
+  /* Tự động co chữ thông minh (Chống phình khung) */
+  .quiz-card.compact-sm {
+    gap: 8px;
+    padding: 11px 12px;
+  }
+  .quiz-card.compact-sm .q-text {
+    font-size: 18px;
+    line-height: 1.28;
+  }
+  .quiz-card.compact-sm .opt-btn {
+    font-size: 15.5px;
+    line-height: 1.28;
+    padding: 8px 9px;
+  }
+  .quiz-card.compact-sm .options-wrap {
+    gap: 7px;
+  }
+
+  .quiz-card.compact-xs {
+    gap: 7px;
+    padding: 10px 11px;
+  }
+  .quiz-card.compact-xs .q-text {
+    font-size: 16.5px;
+    line-height: 1.26;
+  }
+  .quiz-card.compact-xs .opt-btn {
+    font-size: 14.5px;
+    line-height: 1.25;
+    padding: 7px 8px;
+    gap: 8px;
+  }
+  .quiz-card.compact-xs .opt-key {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .quiz-card.compact-xs .options-wrap {
+    gap: 6px;
+  }
+  .quiz-card.compact-xs .q-graph svg {
+    max-height: 148px;
+  }
+
+  /* Khung phản hồi & giải thích thu gọn mặc định trong thẻ câu hỏi */
+  .feedback-box {
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    padding: 8px 10px;
+    margin-top: 2px;
+  }
+  .feedback-box.ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+  }
+  .feedback-box.err {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+  }
+  .feedback-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .feedback-box.ok .feedback-status { color: var(--ok); }
+  .feedback-box.err .feedback-status { color: var(--err); }
+  .btn-toggle-exp {
+    appearance: none;
+    border: 1.5px solid var(--primary);
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: background 0.14s, color 0.14s, border-color 0.14s;
+  }
+  .btn-toggle-exp.opened {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: var(--border);
+  }
+  .explain-content {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  /* Cặp nút điều hướng GHIM CỐ ĐỊNH ở đáy màn hình */
+  .nav-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-top: auto;
+    padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .nav-btn {
+    appearance: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    border: 1.5px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .nav-btn:not(:disabled):active {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+  }
+  .nav-btn.btn-next-bold {
+    font-weight: 800;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .nav-btn.btn-next-bold:not(:disabled):active {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #ffffff;
+  }
+  .nav-btn.btn-next-bold:disabled {
+    background: var(--surface);
+    border-color: var(--border-soft);
+    color: var(--muted);
+    opacity: 0.45;
+  }
+  .nav-btn.primary-solid {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .nav-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  /* ===== MÀN HÌNH TỔNG KẾT ===== */
+  .result-wrap {
+    padding: 16px 14px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .result-title {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .result-score {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 4px 0;
+  }
+  .result-grade {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ok);
+    margin: 2px 0 4px;
+  }
+  .result-pct {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .result-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .result-actions .full {
+    grid-column: 1 / -1;
+  }
+  .wrong-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wrong-card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-left: 3.5px solid var(--err);
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .wrong-card.skipped {
+    border-left-color: #94a3b8;
+  }
+  .wrong-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+    background: var(--err-bg);
+    color: var(--err);
+  }
+  .wrong-card.skipped .wrong-tag {
+    background: #f1f5f9;
+    color: #475569;
+  }
+  .wrong-q {
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .wrong-ans {
+    color: var(--ok);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .wrong-exp {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- MÀN HÌNH TRANG CHỦ -->
+  <section id="view-home" class="home-wrap">
+    <header class="home-header">
+      <h1 class="home-title">ÔN TẬP CUỐI KÌ I – KHTN 7</h1>
+      <p class="home-sub">Hệ thống 60 câu hỏi trắc nghiệm trọng tâm (Bài 7 – Bài 16)</p>
+      <div class="header-progress">
+        <div>Đã chinh phục: <span class="mastered-num" id="mastered-count">0</span>/60 câu</div>
+        <button type="button" class="btn-reset" id="btn-reset-progress">Đặt lại tiến độ</button>
+      </div>
+    </header>
+
+    <div class="section-label">CHẾ ĐỘ LUYỆN TẬP</div>
+    <div class="card-stack">
+      <button type="button" class="mode-card" id="btn-exam-28">
+        <span class="card-badge primary">Trộn câu và đáp án</span>
+        <h2 class="card-title">Thi thử 28 câu</h2>
+        <p class="card-desc">Bốc ngẫu nhiên 28 câu, chấm điểm thang 10 sau khi hoàn thành.</p>
+        <span class="card-cta">Bắt đầu thi thử →</span>
+      </button>
+
+      <button type="button" class="mode-card" id="btn-practice-all">
+        <span class="card-badge">Câu 1 – 60</span>
+        <h2 class="card-title">Ôn toàn bộ 60 câu</h2>
+        <p class="card-desc">Luyện tuần tự từ Bài 7 đến Bài 16 không bỏ sót câu nào.</p>
+        <span class="card-cta">Luyện tất cả →</span>
+      </button>
+
+      <button type="button" class="mode-card" id="btn-review-wrong">
+        <span class="card-badge" id="wrong-badge">0 câu sai</span>
+        <h2 class="card-title">Luyện lại câu sai</h2>
+        <p class="card-desc">Tự động gom các câu từng chọn nhầm để ôn lại cho chắc.</p>
+        <span class="card-cta">Ôn câu chưa thuộc →</span>
+      </button>
+    </div>
+
+    <div class="section-label">ÔN TẬP THEO TỪNG CHƯƠNG</div>
+    <div class="card-stack" id="chapter-list"></div>
+  </section>
+
+  <!-- MÀN HÌNH LÀM BÀI -->
+  <section id="view-quiz" class="quiz-view hidden">
+    <div class="topbar-card" id="topbar-card">
+      <div class="topbar-row">
+        <button type="button" class="btn-home" id="btn-back-home">← Trang chủ</button>
+        <div class="topbar-mode" id="topbar-mode"></div>
+        <div class="topbar-right">
+          <button type="button" class="stat-pos" id="stat-pos" aria-expanded="false" disabled>Câu 1/1</button>
+          <span class="stat-score-pill" id="stat-score">Đúng: 0</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="jump-panel hidden" id="jump-panel">
+        <div class="jump-head">
+          <span>Chọn nhanh câu hỏi (1 – 60)</span>
+          <button type="button" class="btn-close-jump" id="btn-close-jump">Đóng</button>
+        </div>
+        <div class="jump-grid" id="jump-grid"></div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <div class="q-meta-row">
+        <span class="q-pill" id="q-pill"></span>
+        <span class="q-status-pill hidden" id="q-status-pill"></span>
+      </div>
+      <p class="q-text" id="q-text"></p>
+      <div class="q-graph hidden" id="q-graph"></div>
+      <div class="options-wrap" id="options-wrap"></div>
+
+      <div class="feedback-box hidden" id="feedback-box">
+        <div class="feedback-bar">
+          <span class="feedback-status" id="feedback-status"></span>
+          <button type="button" class="btn-toggle-exp" id="btn-toggle-exp">Đọc để nhớ</button>
+        </div>
+        <div class="explain-content hidden" id="explain-content"></div>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="btn-prev">← Câu trước</button>
+      <button type="button" class="nav-btn btn-next-bold" id="btn-next">Câu sau →</button>
+    </div>
+  </section>
+
+  <!-- MÀN HÌNH TỔNG KẾT -->
+  <section id="view-result" class="result-wrap hidden">
+    <div class="result-card">
+      <h2 class="result-title" id="result-title">Kết quả ôn tập</h2>
+      <div class="result-score" id="result-score">0 / 0</div>
+      <div class="result-grade hidden" id="result-grade"></div>
+      <div class="result-pct" id="result-pct">Tỉ lệ đúng: 0%</div>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="nav-btn primary-solid" id="btn-retry">Làm lại</button>
+      <button type="button" class="nav-btn" id="btn-result-wrong">Ôn câu sai</button>
+      <button type="button" class="nav-btn full" id="btn-result-home">← Trang chủ</button>
+    </div>
+
+    <div class="section-label hidden" id="wrong-section-label">Danh sách câu cần xem lại</div>
+    <div class="wrong-list" id="wrong-list"></div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  const CHAPTERS = [{"id": "ch2", "short": "Chương II", "title": "Chương II: Phân tử – Liên kết hóa học", "lessons": ["Bài 7"], "lessonRange": "Bài 7", "count": 11, "qRange": "Câu 1 – 11"}, {"id": "ch3", "short": "Chương III", "title": "Chương III: Tốc độ", "lessons": ["Bài 8", "Bài 9", "Bài 10", "Bài 11"], "lessonRange": "Bài 8 – 11", "count": 20, "qRange": "Câu 12 – 31"}, {"id": "ch4", "short": "Chương IV", "title": "Chương IV: Âm thanh", "lessons": ["Bài 12", "Bài 13", "Bài 14"], "lessonRange": "Bài 12 – 14", "count": 17, "qRange": "Câu 32 – 48"}, {"id": "ch5", "short": "Chương V", "title": "Chương V: Ánh sáng", "lessons": ["Bài 15", "Bài 16"], "lessonRange": "Bài 15 – 16", "count": 12, "qRange": "Câu 49 – 60"}];
+
+  const QUESTIONS = [{"id": 1, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Trong công thức hóa học của một hợp chất, chỉ số ghi ở chân bên phải mỗi kí hiệu hóa học cho biết điều gì?", "options": ["Khối lượng nguyên tử của nguyên tố đó tính theo đơn vị amu.", "Số thứ tự ô của nguyên tố đó trong bảng tuần hoàn.", "Hóa trị của nguyên tố đó trong phân tử hợp chất.", "Số nguyên tử của nguyên tố đó có trong một phân tử hợp chất."], "explain": "Chỉ số ở chân bên phải kí hiệu hóa học biểu thị số nguyên tử của nguyên tố đó trong một phân tử chất (chỉ số bằng 1 không ghi).", "graph": null, "correctIndex": 3}, {"id": 2, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Trong hầu hết các hợp chất, nguyên tố oxygen (O) và hydrogen (H) có hóa trị lần lượt là", "options": ["I và II.", "II và II.", "II và I.", "IV và I."], "explain": "Theo quy ước, trong hợp chất, oxygen (O) có hóa trị II và hydrogen (H) có hóa trị I.", "graph": null, "correctIndex": 2}, {"id": 3, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Trong phân tử nước (H<sub>2</sub>O), mỗi nguyên tử oxygen có 2 cặp electron dùng chung với hai nguyên tử hydrogen. Hóa trị của nguyên tố oxygen trong nước là", "options": ["I.", "II.", "III.", "IV."], "explain": "Trong chất cộng hóa trị, hóa trị của một nguyên tố bằng số cặp electron dùng chung của nguyên tử nguyên tố đó. Oxygen có 2 cặp electron dùng chung nên có hóa trị II.", "graph": null, "correctIndex": 1}, {"id": 4, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Công thức hóa học nào sau đây biểu diễn một đơn chất phi kim có phân tử gồm hai nguyên tử liên kết với nhau?", "options": ["N<sub>2</sub>.", "He.", "O<sub>3</sub>.", "Mg."], "explain": "N<sub>2</sub> là đơn chất phi kim (nitrogen) có phân tử gồm 2 nguyên tử. He là khí hiếm (1 nguyên tử), Mg là kim loại, O<sub>3</sub> có 3 nguyên tử.", "graph": null, "correctIndex": 0}, {"id": 5, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Biết nguyên tố aluminium (Al) có hóa trị III và oxygen (O) có hóa trị II. Công thức hóa học đúng của hợp chất aluminium oxide là", "options": ["Al<sub>2</sub>O<sub>3</sub>.", "AlO.", "Al<sub>2</sub>O.", "Al<sub>3</sub>O<sub>2</sub>."], "explain": "Theo quy tắc hóa trị: x · III = y · II suy ra <span class=\"math\"><span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">y</span></span> = <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span></span>, chọn x = 2, y = 3 nên công thức hóa học là Al<sub>2</sub>O<sub>3</sub>.", "graph": null, "correctIndex": 0}, {"id": 6, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Trong hợp chất ammonia có công thức hóa học là NH<sub>3</sub>, biết hydrogen (H) có hóa trị I. Hóa trị của nguyên tố nitrogen (N) trong hợp chất này là", "options": ["IV.", "I.", "II.", "III."], "explain": "Áp dụng quy tắc hóa trị: 1 · a = 3 · I suy ra a = III. Vậy nitrogen có hóa trị III.", "graph": null, "correctIndex": 3}, {"id": 7, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Cát trắng có thành phần chính là silicon dioxide, tạo bởi silicon (Si, hóa trị IV) và oxygen (O, hóa trị II). Công thức hóa học của hợp chất này là", "options": ["Si<sub>2</sub>O.", "SiO.", "SiO<sub>2</sub>.", "Si<sub>2</sub>O<sub>4</sub>."], "explain": "Theo quy tắc hóa trị: x · IV = y · II suy ra <span class=\"math\"><span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">y</span></span> = <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">4</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>, chọn x = 1, y = 2 nên công thức hóa học là SiO<sub>2</sub>.", "graph": null, "correctIndex": 2}, {"id": 8, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Biết khối lượng nguyên tử: C = 12&nbsp;amu, H = 1&nbsp;amu. Phần trăm khối lượng của nguyên tố carbon (C) trong phân tử methane (CH<sub>4</sub>) là", "options": ["50%.", "80%.", "25%.", "75%."], "explain": "Khối lượng phân tử CH<sub>4</sub> = 12 + 4 · 1 = 16&nbsp;amu. Phần trăm khối lượng của C: %C = <span class=\"math\"><span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">16</span></span> · 100% = 75%</span>.", "graph": null, "correctIndex": 3}, {"id": 9, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Vôi sống có thành phần chính là calcium oxide (CaO). Biết Ca = 40&nbsp;amu, O = 16&nbsp;amu. Phần trăm khối lượng của nguyên tố O trong CaO xấp xỉ là", "options": ["71,4%.", "40,0%.", "56,0%.", "28,6%."], "explain": "Khối lượng phân tử CaO = 40 + 16 = 56&nbsp;amu. Phần trăm khối lượng của O: %O = <span class=\"math\"><span class=\"frac\"><span class=\"num\">16</span><span class=\"den\">56</span></span> · 100% ≈ 28,6%</span>.", "graph": null, "correctIndex": 3}, {"id": 10, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Một hợp chất khí X tạo bởi carbon (C) và oxygen (O), có khối lượng phân tử là 44&nbsp;amu. Biết phần trăm khối lượng của C là 27,27% và của O là 72,73% (cho C = 12&nbsp;amu, O = 16&nbsp;amu). Công thức hóa học của X là", "options": ["C<sub>2</sub>O<sub>3</sub>.", "CO<sub>2</sub>.", "CO.", "C<sub>2</sub>O."], "explain": "Đặt công thức hóa học là C<sub>x</sub>O<sub>y</sub>. Ta có %C = <span class=\"math\"><span class=\"frac\"><span class=\"num\">12 · x</span><span class=\"den\">44</span></span> · 100% = 27,27%</span> suy ra <span class=\"math\">x = <span class=\"frac\"><span class=\"num\">44 · 27,27</span><span class=\"den\">12 · 100</span></span> ≈ 1</span>; tương tự <span class=\"math\">y = <span class=\"frac\"><span class=\"num\">44 · 72,73</span><span class=\"den\">16 · 100</span></span> ≈ 2</span>. Vậy công thức hóa học là CO<sub>2</sub>.", "graph": null, "correctIndex": 1}, {"id": 11, "lessonShort": "Bài 7", "lesson": "Bài 7. Hóa trị và công thức hóa học", "chapterId": "ch2", "q": "Hợp chất khí Y tạo bởi hai nguyên tố nitrogen (N) và oxygen (O), có khối lượng phân tử là 46&nbsp;amu. Biết phần trăm khối lượng của N là 30,43% và của O là 69,57% (cho N = 14&nbsp;amu, O = 16&nbsp;amu). Công thức hóa học của Y là", "options": ["N<sub>2</sub>O<sub>3</sub>.", "NO.", "NO<sub>2</sub>.", "N<sub>2</sub>O."], "explain": "Đặt công thức hóa học là N<sub>x</sub>O<sub>y</sub>. Ta có %N = <span class=\"math\"><span class=\"frac\"><span class=\"num\">14 · x</span><span class=\"den\">46</span></span> · 100% = 30,43%</span> suy ra <span class=\"math\">x = <span class=\"frac\"><span class=\"num\">46 · 30,43</span><span class=\"den\">14 · 100</span></span> ≈ 1</span>; tương tự <span class=\"math\">y = <span class=\"frac\"><span class=\"num\">46 · 69,57</span><span class=\"den\">16 · 100</span></span> ≈ 2</span>. Vậy công thức hóa học là NO<sub>2</sub>.", "graph": null, "correctIndex": 2}, {"id": 12, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Công thức đúng dùng để tính tốc độ chuyển động v của một vật khi biết quãng đường đi được s và thời gian chuyển động t là", "options": ["v = s · t.", "<span class=\"math\">v = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">t</span></span></span>.", "v = s + t.", "<span class=\"math\">v = <span class=\"frac\"><span class=\"num\">t</span><span class=\"den\">s</span></span></span>."], "explain": "Tốc độ cho biết mức độ nhanh hay chậm của chuyển động, được xác định bằng độ dài quãng đường đi được trong một đơn vị thời gian: <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">t</span></span></span>.", "graph": null, "correctIndex": 1}, {"id": 13, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Trong một cuộc thi bơi cự li 100&nbsp;m, bạn Hùng bơi hết 80&nbsp;s còn bạn Dũng bơi hết 75&nbsp;s. Phát biểu nào sau đây đúng?", "options": ["Hai bạn bơi với tốc độ như nhau vì cùng hoàn thành quãng đường 100&nbsp;m.", "Bạn Dũng bơi nhanh hơn vì đi cùng quãng đường 100&nbsp;m nhưng hết ít thời gian hơn.", "Bạn Hùng bơi nhanh hơn vì tốc độ tỉ lệ thuận với thời gian chuyển động.", "Bạn Hùng bơi nhanh hơn vì có thời gian bơi lớn hơn bạn Dũng 5&nbsp;s."], "explain": "Khi đi cùng một quãng đường, vật nào có thời gian chuyển động ngắn hơn thì chuyển động nhanh hơn.", "graph": null, "correctIndex": 1}, {"id": 14, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Bạn Nam đi xe đạp điện với tốc độ 21,6&nbsp;km/h, còn bạn Bình chạy bộ với tốc độ 5&nbsp;m/s. Nhận xét nào sau đây đúng?", "options": ["Bạn Nam chuyển động chậm hơn vì tốc độ tính theo m/s nhỏ hơn 5&nbsp;m/s.", "Hai bạn chuyển động nhanh như nhau vì 21,6&nbsp;km/h = 5&nbsp;m/s.", "Bạn Bình chuyển động nhanh hơn vì 5&nbsp;m/s = 25&nbsp;km/h &gt; 21,6&nbsp;km/h.", "Bạn Nam chuyển động nhanh hơn vì 21,6&nbsp;km/h = 6&nbsp;m/s &gt; 5&nbsp;m/s."], "explain": "Đổi 21,6&nbsp;km/h = <span class=\"math\"><span class=\"frac\"><span class=\"num\">21,6</span><span class=\"den\">3,6</span></span></span> = 6&nbsp;m/s. Vì 6&nbsp;m/s &gt; 5&nbsp;m/s nên bạn Nam chuyển động nhanh hơn.", "graph": null, "correctIndex": 3}, {"id": 15, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Từ công thức tính tốc độ <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">t</span></span></span>, công thức suy ra để tính quãng đường s và thời gian t lần lượt là", "options": ["<span class=\"math\">s = <span class=\"frac\"><span class=\"num\">t</span><span class=\"den\">v</span></span></span> và <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">v</span><span class=\"den\">s</span></span></span>.", "s = v · t và <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">v</span></span></span>.", "<span class=\"math\">s = <span class=\"frac\"><span class=\"num\">v</span><span class=\"den\">t</span></span></span> và t = s · v.", "s = v · t và <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">v</span><span class=\"den\">s</span></span></span>."], "explain": "Từ <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">t</span></span></span> ta rút ra: s = v · t và <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">v</span></span></span>.", "graph": null, "correctIndex": 1}, {"id": 16, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Tốc độ 54&nbsp;km/h khi đổi sang đơn vị m/s có giá trị bằng bao nhiêu?", "options": ["194,4&nbsp;m/s.", "15&nbsp;m/s.", "5,4&nbsp;m/s.", "18&nbsp;m/s."], "explain": "Vì 1&nbsp;m/s = 3,6&nbsp;km/h, để đổi từ km/h sang m/s ta chia cho 3,6: <span class=\"math\"><span class=\"frac\"><span class=\"num\">54</span><span class=\"den\">3,6</span></span></span> = 15&nbsp;m/s.", "graph": null, "correctIndex": 1}, {"id": 17, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Một vận động viên chạy nước rút với tốc độ 10&nbsp;m/s. Tốc độ này tương ứng với bao nhiêu km/h?", "options": ["100&nbsp;km/h.", "3,6&nbsp;km/h.", "2,78&nbsp;km/h.", "36&nbsp;km/h."], "explain": "Để đổi từ m/s sang km/h ta nhân với 3,6: 10 · 3,6 = 36&nbsp;km/h.", "graph": null, "correctIndex": 3}, {"id": 18, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Một người đi xe máy trên đoạn đường dài 60&nbsp;km hết thời gian 1&nbsp;h&nbsp;30&nbsp;min. Tốc độ của người đi xe máy đó là", "options": ["90&nbsp;km/h.", "60&nbsp;km/h.", "45&nbsp;km/h.", "40&nbsp;km/h."], "explain": "Đổi t = 1&nbsp;h&nbsp;30&nbsp;min = 1,5&nbsp;h. Tốc độ: <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">t</span></span> = <span class=\"frac\"><span class=\"num\">60</span><span class=\"den\">1,5</span></span></span> = 40&nbsp;km/h.", "graph": null, "correctIndex": 3}, {"id": 19, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Một người đi bộ đều với tốc độ 1,2&nbsp;m/s trong thời gian 5&nbsp;min. Quãng đường người đó đã đi được là", "options": ["600&nbsp;m.", "360&nbsp;m.", "250&nbsp;m.", "6&nbsp;m."], "explain": "Đổi t = 5&nbsp;min = 300&nbsp;s. Quãng đường: s = v · t = 1,2 · 300 = 360&nbsp;m.", "graph": null, "correctIndex": 1}, {"id": 20, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Bạn Lan đi xe đạp từ nhà đến thư viện cách nhà 3&nbsp;km với tốc độ 12&nbsp;km/h. Nếu Lan xuất phát lúc 7&nbsp;h&nbsp;40&nbsp;min thì bạn đến thư viện lúc mấy giờ?", "options": ["7&nbsp;h&nbsp;50&nbsp;min.", "7&nbsp;h&nbsp;55&nbsp;min.", "8&nbsp;h&nbsp;00&nbsp;min.", "8&nbsp;h&nbsp;05&nbsp;min."], "explain": "Thời gian đi: <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">v</span></span> = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">12</span></span></span> = 0,25&nbsp;h = 15&nbsp;min. Thời điểm đến: 7&nbsp;h&nbsp;40&nbsp;min + 15&nbsp;min = 7&nbsp;h&nbsp;55&nbsp;min.", "graph": null, "correctIndex": 1}, {"id": 21, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Chú Ba chạy xuồng máy chở nông sản đi quãng đường dài 10&nbsp;km với tốc độ 20&nbsp;km/h. Biết chợ mở lúc 6&nbsp;h&nbsp;00&nbsp;min, nếu chú Ba xuất phát lúc 5&nbsp;h&nbsp;25&nbsp;min thì chú đến chợ như thế nào?", "options": ["Đến sớm hơn 5&nbsp;min (lúc 5&nbsp;h&nbsp;55&nbsp;min).", "Đến đúng giờ (lúc 6&nbsp;h&nbsp;00&nbsp;min).", "Đến sớm hơn 15&nbsp;min (lúc 5&nbsp;h&nbsp;45&nbsp;min).", "Đến muộn hơn 5&nbsp;min (lúc 6&nbsp;h&nbsp;05&nbsp;min)."], "explain": "Thời gian đi: <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">v</span></span> = <span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">20</span></span></span> = 0,5&nbsp;h = 30&nbsp;min. Chú đến lúc 5&nbsp;h&nbsp;25&nbsp;min + 30&nbsp;min = 5&nbsp;h&nbsp;55&nbsp;min, sớm hơn 5&nbsp;min.", "graph": null, "correctIndex": 0}, {"id": 22, "lessonShort": "Bài 8", "lesson": "Bài 8. Tốc độ chuyển động", "chapterId": "ch3", "q": "Bạn Khoa đi xe đạp điện từ nhà đến sân vận động dài 6&nbsp;km với tốc độ 20&nbsp;km/h. Trận đấu bắt đầu lúc 16&nbsp;h&nbsp;00&nbsp;min, Khoa xuất phát lúc 15&nbsp;h&nbsp;45&nbsp;min. Nhận định nào sau đây đúng?", "options": ["Khoa đến muộn 3&nbsp;min vì thời gian đi hết 18&nbsp;min.", "Khoa đến sớm 3&nbsp;min vì thời gian đi hết 12&nbsp;min.", "Khoa đến đúng giờ vì thời gian đi hết 15&nbsp;min.", "Khoa đến muộn 5&nbsp;min vì thời gian đi hết 20&nbsp;min."], "explain": "Thời gian đi: <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">v</span></span> = <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">20</span></span></span> = 0,3&nbsp;h = 18&nbsp;min. Thời điểm đến: 15&nbsp;h&nbsp;45&nbsp;min + 18&nbsp;min = 16&nbsp;h&nbsp;03&nbsp;min (muộn 3&nbsp;min).", "graph": null, "correctIndex": 0}, {"id": 23, "lessonShort": "Bài 9", "lesson": "Bài 9. Đo tốc độ", "chapterId": "ch3", "q": "Khi đo tốc độ của một ô tô đồ chơi bằng thước và đồng hồ bấm giây, cách tiến hành nào sau đây đúng?", "options": ["Đo chiều dài quãng đường s và thời gian t rồi tính tốc độ theo công thức v = s · t.", "Đo chiều dài quãng đường s và thời gian t rồi tính tốc độ theo công thức <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">t</span><span class=\"den\">s</span></span></span>.", "Chỉ cần đo thời gian t xe đi từ lúc thả đến lúc dừng lại, không cần đo độ dài quãng đường.", "Đo chiều dài quãng đường s và thời gian t xe đi hết quãng đường đó rồi tính tốc độ theo công thức <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">t</span></span></span>."], "explain": "Để đo tốc độ bằng đồng hồ bấm giây, ta đo quãng đường s bằng thước và thời gian t bằng đồng hồ bấm giây, sau đó tính <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">t</span></span></span>.", "graph": null, "correctIndex": 3}, {"id": 24, "lessonShort": "Bài 9", "lesson": "Bài 9. Đo tốc độ", "chapterId": "ch3", "q": "Trong phòng thực hành, khi đo tốc độ của viên bi bằng đồng hồ đo thời gian hiện số, màn hình đồng hồ ở trạng thái chờ hiển thị “0.000” (đơn vị giây). Độ chia nhỏ nhất (ĐCNN) của đồng hồ này là", "options": ["1&nbsp;s.", "0,01&nbsp;s.", "0,1&nbsp;s.", "0,001&nbsp;s."], "explain": "Màn hình chờ hiển thị 3 chữ số sau dấu chấm thập phân (“0.000”) ứng với độ chia nhỏ nhất là 0,001&nbsp;s.", "graph": null, "correctIndex": 3}, {"id": 25, "lessonShort": "Bài 9", "lesson": "Bài 9. Đo tốc độ", "chapterId": "ch3", "q": "Trong thiết bị “bắn tốc độ” dùng để kiểm tra phương tiện trên đường bộ, bộ phận nào thực hiện phép tính tốc độ của xe từ khoảng cách giữa hai vạch mốc và thời gian xe chạy qua?", "options": ["Máy tính nhỏ đặt trong camera.", "Hệ thống đèn flash gắn phía trước camera.", "Đồng hồ bấm giây cầm tay của người điều khiển giao thông.", "Đồng hồ đo tốc độ (tốc kế) gắn trên xe đang chạy."], "explain": "Thiết bị bắn tốc độ gồm camera ghi biển số, thời gian xe đi qua hai vạch mốc và máy tính nhỏ tích hợp sẵn để tính tốc độ xe.", "graph": null, "correctIndex": 0}, {"id": 26, "lessonShort": "Bài 10", "lesson": "Bài 10. Đồ thị quãng đường – thời gian", "chapterId": "ch3", "q": "Trên đồ thị quãng đường – thời gian (trục ngang ghi thời gian t, trục đứng ghi quãng đường s), đoạn đồ thị là một đường thẳng nằm ngang song song với trục thời gian biểu diễn điều gì?", "options": ["Vật đang đứng yên tại một vị trí.", "Vật đang chuyển động quay ngược trở lại vị trí xuất phát.", "Vật đang chuyển động thẳng đều với tốc độ không đổi.", "Vật đang chuyển động với tốc độ tăng dần đều."], "explain": "Đoạn thẳng nằm ngang cho thấy thời gian t tăng nhưng quãng đường s giữ nguyên, chứng tỏ vật đang đứng yên.", "graph": null, "correctIndex": 0}, {"id": 27, "lessonShort": "Bài 10", "lesson": "Bài 10. Đồ thị quãng đường – thời gian", "chapterId": "ch3", "q": "Quan sát đồ thị quãng đường – thời gian của một người đi bộ (Hình 1). Người đó dừng nghỉ trong khoảng thời gian nào?", "options": ["Từ 2,5&nbsp;h đến 3,5&nbsp;h.", "Từ 2&nbsp;h đến 2,5&nbsp;h.", "Từ 1&nbsp;h đến 2&nbsp;h.", "Từ 0&nbsp;h đến 1&nbsp;h."], "explain": "Từ 2&nbsp;h đến 2,5&nbsp;h, quãng đường s giữ nguyên ở 10&nbsp;km (đoạn đồ thị nằm ngang) nên người đi bộ dừng nghỉ trong khoảng thời gian này.", "graph": "fig1", "correctIndex": 1}, {"id": 28, "lessonShort": "Bài 10", "lesson": "Bài 10. Đồ thị quãng đường – thời gian", "chapterId": "ch3", "q": "Quan sát đồ thị quãng đường – thời gian của một xe khách (Hình 2). Tốc độ của xe khách trong khoảng thời gian từ 1&nbsp;h đến 3&nbsp;h là", "options": ["50&nbsp;km/h.", "85&nbsp;km/h.", "56,7&nbsp;km/h.", "60&nbsp;km/h."], "explain": "Trên đoạn thẳng từ 1&nbsp;h đến 3&nbsp;h, tốc độ của xe khách là: <span class=\"math\">v = <span class=\"frac\"><span class=\"num\">170 − 50</span><span class=\"den\">3 − 1</span></span> = <span class=\"frac\"><span class=\"num\">120</span><span class=\"den\">2</span></span> = 60</span>&nbsp;km/h.", "graph": "fig2", "correctIndex": 3}, {"id": 29, "lessonShort": "Bài 11", "lesson": "Bài 11. Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông", "chapterId": "ch3", "q": "Vì sao khi trời mưa to, đường trơn ướt hoặc có sương mù, người lái xe cần giảm tốc độ và tăng khoảng cách an toàn với xe phía trước?", "options": ["Vì nước mưa làm tăng lực ma sát giữa lốp xe và mặt đường khiến xe khó tăng tốc.", "Vì chạy chậm giúp tiết kiệm nhiên liệu hơn khi di chuyển trên mặt đường ướt.", "Vì tốc độ tối đa cho phép trên đường bộ luôn giảm một nửa khi trời mưa.", "Vì tầm nhìn bị hạn chế và quãng đường phanh dừng xe dài hơn bình thường."], "explain": "Khi trời mưa hoặc sương mù, tầm nhìn giảm và độ bám mặt đường kém khiến quãng đường phanh dài hơn, cần giảm tốc độ và giữ khoảng cách an toàn lớn hơn.", "graph": null, "correctIndex": 3}, {"id": 30, "lessonShort": "Bài 11", "lesson": "Bài 11. Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông", "chapterId": "ch3", "q": "Biển báo giao thông hình tròn viền đỏ, nền trắng, ở giữa ghi chữ số “60” màu đen có ý nghĩa gì đối với người điều khiển phương tiện?", "options": ["Báo hiệu tốc độ tối thiểu bắt buộc phải đạt là 60&nbsp;km/h.", "Báo hiệu khoảng cách tối thiểu giữa hai xe là 60&nbsp;m.", "Báo hiệu tốc độ tối đa cho phép là 60&nbsp;km/h.", "Báo hiệu tốc độ trung bình khuyến nghị là 60&nbsp;km/h."], "explain": "Biển hình tròn viền đỏ, nền trắng, chữ số đen là biển báo cấm, quy định tốc độ tối đa cho phép (60&nbsp;km/h).", "graph": null, "correctIndex": 2}, {"id": 31, "lessonShort": "Bài 11", "lesson": "Bài 11. Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông", "chapterId": "ch3", "q": "Một ô tô chạy trên đường cao tốc với tốc độ 108&nbsp;km/h. Áp dụng quy tắc “3 giây”, khoảng cách an toàn gần đúng giữa ô tô này với xe chạy liền trước là", "options": ["36&nbsp;m.", "90&nbsp;m.", "324&nbsp;m.", "30&nbsp;m."], "explain": "Ta có: t = 3&nbsp;s. Đổi v = 108&nbsp;km/h = <span class=\"math\"><span class=\"frac\"><span class=\"num\">108</span><span class=\"den\">3,6</span></span></span> = 30&nbsp;m/s. Theo quy tắc 3 giây: khoảng cách an toàn gần đúng là s = v · t = 30 · 3 = 90&nbsp;m.", "graph": null, "correctIndex": 1}, {"id": 32, "lessonShort": "Bài 12", "lesson": "Bài 12. Sóng âm", "chapterId": "ch4", "q": "Khi lặn dưới nước, người thợ lặn vẫn nghe được tiếng chân vịt của tàu thuyền chạy gần đó. Hiện tượng này chứng tỏ sóng âm có thể truyền được trong môi trường nào?", "options": ["Chất rắn.", "Chân không.", "Chất lỏng.", "Chất khí."], "explain": "Tiếng chân vịt truyền qua nước đến tai người thợ lặn chứng tỏ sóng âm truyền được trong môi trường chất lỏng.", "graph": null, "correctIndex": 2}, {"id": 33, "lessonShort": "Bài 12", "lesson": "Bài 12. Sóng âm", "chapterId": "ch4", "q": "So sánh tốc độ truyền sóng âm trong ba môi trường không khí, nước và thép (ở điều kiện thường), thứ tự giảm dần đúng là", "options": ["Không khí &gt; Nước &gt; Thép.", "Thép &gt; Không khí &gt; Nước.", "Nước &gt; Thép &gt; Không khí.", "Thép &gt; Nước &gt; Không khí."], "explain": "Tốc độ truyền âm lớn nhất trong chất rắn (thép khoảng 6&nbsp;100&nbsp;m/s), tiếp đến là chất lỏng (nước khoảng 1&nbsp;500&nbsp;m/s) và nhỏ nhất trong chất khí (không khí khoảng 340&nbsp;m/s).", "graph": null, "correctIndex": 3}, {"id": 34, "lessonShort": "Bài 12", "lesson": "Bài 12. Sóng âm", "chapterId": "ch4", "q": "Khi một dây đàn guitar dao động phát ra âm thanh truyền trong không khí đến tai người nghe, nhận định nào sau đây là SAI?", "options": ["Nếu đặt dây đàn trong môi trường chân không thì âm thanh không truyền được tới tai.", "Sóng âm là sự lan truyền dao động của các lớp không khí từ nguồn âm ra môi trường xung quanh.", "Các hạt không khí tại vị trí dây đàn di chuyển trực tiếp theo sóng âm đến tai người nghe.", "Dây đàn dao động làm các lớp không khí kế tiếp nhau dao động nén, dãn, lan truyền tới tai."], "explain": "Khi sóng âm truyền trong không khí, các lớp không khí kế tiếp nhau dao động nén, dãn, lan truyền tới tai chứ các hạt không khí không di chuyển theo sóng âm từ dây đàn đến tai.", "graph": null, "correctIndex": 2}, {"id": 35, "lessonShort": "Bài 12", "lesson": "Bài 12. Sóng âm", "chapterId": "ch4", "q": "Vì sao khi xảy ra các vụ nổ lớn ở khoảng không vũ trụ (nơi không có không khí), con người trên Trái Đất có thể quan sát thấy ánh sáng nhưng không nghe thấy tiếng nổ?", "options": ["Vì khoảng cách quá xa nên sóng âm bị yếu dần và tắt hẳn trên đường truyền qua khoảng không vũ trụ đến Trái Đất.", "Vì tầng khí quyển bao quanh Trái Đất hấp thụ toàn bộ âm thanh truyền từ khoảng không vũ trụ tới.", "Vì khoảng không vũ trụ là chân không, ánh sáng truyền được nhưng sóng âm không truyền được trong chân không.", "Vì sóng âm từ các vụ nổ ở khoảng không vũ trụ truyền chậm hơn ánh sáng rất nhiều nên chưa kịp tới Trái Đất."], "explain": "Sóng âm cần môi trường vật chất (rắn, lỏng, khí) để lan truyền dao động, nên không thể truyền qua môi trường chân không của vũ trụ.", "graph": null, "correctIndex": 2}, {"id": 36, "lessonShort": "Bài 13", "lesson": "Bài 13. Độ to và độ cao của âm", "chapterId": "ch4", "q": "Một dây đàn phát ra âm chuẩn có tần số 440&nbsp;Hz. Con số 440&nbsp;Hz cho biết điều gì?", "options": ["Dây đàn có biên độ dao động lớn nhất bằng 440&nbsp;mm.", "Trong mỗi giây, dây đàn thực hiện được 440 dao động.", "Trong mỗi phút, dây đàn thực hiện được 440 dao động.", "Âm thanh từ dây đàn truyền đi trong không khí với tốc độ 440&nbsp;m/s."], "explain": "Tần số (đơn vị hertz, kí hiệu Hz) là số dao động vật thực hiện được trong một giây, nên 440&nbsp;Hz nghĩa là mỗi giây dây đàn thực hiện 440 dao động.", "graph": null, "correctIndex": 1}, {"id": 37, "lessonShort": "Bài 13", "lesson": "Bài 13. Độ to và độ cao của âm", "chapterId": "ch4", "q": "Khi vặn tăng âm lượng của một chiếc loa đang phát nhạc, ta thấy màng loa rung mạnh hơn (biên độ dao động lớn hơn) và âm nghe to hơn. Điều này chứng tỏ", "options": ["biên độ dao động tăng làm âm thanh phát ra cao hơn nhưng không to hơn.", "độ to của âm chỉ phụ thuộc vào tần số dao động của màng loa.", "độ to của âm càng lớn khi biên độ dao động của nguồn âm càng lớn.", "độ to của âm càng lớn khi biên độ dao động của nguồn âm càng nhỏ."], "explain": "Độ to của âm có mối liên hệ trực tiếp với biên độ: biên độ dao động càng lớn thì âm phát ra càng to.", "graph": null, "correctIndex": 2}, {"id": 38, "lessonShort": "Bài 13", "lesson": "Bài 13. Độ to và độ cao của âm", "chapterId": "ch4", "q": "Khi cố định một đầu thước thép đàn hồi trên mặt bàn rồi gảy đầu tự do, nếu rút ngắn phần thước thò ra ngoài mép bàn thì âm phát ra sẽ thay đổi thế nào?", "options": ["Thước dao động nhanh hơn, tần số lớn hơn nên âm phát ra cao hơn.", "Tần số dao động không đổi nên độ cao của âm không thay đổi.", "Thước dao động chậm hơn, tần số nhỏ hơn nên âm phát ra trầm hơn.", "Âm phát ra to hơn nhưng độ cao của âm không đổi."], "explain": "Phần thước tự do càng ngắn thì khi gảy thước dao động càng nhanh, tần số tăng lên nên âm phát ra cao hơn (bổng hơn).", "graph": null, "correctIndex": 0}, {"id": 39, "lessonShort": "Bài 13", "lesson": "Bài 13. Độ to và độ cao của âm", "chapterId": "ch4", "q": "Một âm thoa A thực hiện được 2&nbsp;560 dao động trong 8&nbsp;s; một âm thoa B thực hiện được 1&nbsp;920 dao động trong 5&nbsp;s. Phát biểu nào sau đây đúng?", "options": ["Tần số của âm thoa A là 320&nbsp;Hz và âm phát ra cao hơn âm thoa B.", "Hai âm thoa có cùng tần số nên phát ra âm cao bằng nhau.", "Tần số của âm thoa B là 320&nbsp;Hz và âm phát ra thấp hơn âm thoa A.", "Tần số của âm thoa B là 384&nbsp;Hz và âm phát ra cao hơn âm thoa A."], "explain": "Tần số âm thoa A = <span class=\"math\"><span class=\"frac\"><span class=\"num\">2&nbsp;560</span><span class=\"den\">8</span></span></span> = 320&nbsp;Hz; tần số âm thoa B = <span class=\"math\"><span class=\"frac\"><span class=\"num\">1&nbsp;920</span><span class=\"den\">5</span></span></span> = 384&nbsp;Hz. Vì 384&nbsp;Hz &gt; 320&nbsp;Hz nên âm thoa B phát ra âm cao hơn.", "graph": null, "correctIndex": 3}, {"id": 40, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Vật liệu nào sau đây có khả năng phản xạ âm tốt nhất?", "options": ["Tấm kính phẳng và tường bê tông nhẵn.", "Tấm xốp mềm và mút tiêu âm.", "Áo len và gối bông.", "Rèm vải nhung dày và thảm len."], "explain": "Vật cứng, có bề mặt nhẵn (kính phẳng, tường bê tông nhẵn, kim loại, đá hoa) phản xạ âm tốt.", "graph": null, "correctIndex": 0}, {"id": 41, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Những vật có bề mặt mềm, xốp, gồ ghề như mút xốp, rèm vải dày, thảm trải sàn có đặc điểm nào sau đây đối với sóng âm?", "options": ["Phản xạ âm kém và hấp thụ âm tốt.", "Phản xạ âm rất tốt và dễ tạo tiếng vang.", "Làm tăng tốc độ truyền sóng âm trong phòng.", "Làm tăng tần số của sóng âm phản xạ."], "explain": "Vật mềm, xốp, bề mặt gồ ghề phản xạ âm kém và hấp thụ âm tốt.", "graph": null, "correctIndex": 0}, {"id": 42, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Để đo độ sâu của đáy biển, người ta phát sóng siêu âm từ tàu xuống đáy biển và thu sóng siêu âm dội lại tàu. Cách làm này dựa trên hiện tượng vật lí nào của sóng âm?", "options": ["Sự ô nhiễm tiếng ồn.", "Sự hấp thụ âm hoàn toàn của nước biển.", "Sự phản xạ âm.", "Sự truyền âm trong môi trường chân không."], "explain": "Sóng siêu âm truyền từ tàu xuống đáy biển, gặp đáy biển phản xạ trở lại tàu; dựa vào tốc độ truyền âm trong nước và thời gian thu âm phản xạ để xác định độ sâu.", "graph": null, "correctIndex": 2}, {"id": 43, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Tại sao khi nói trong một căn phòng nhỏ (dài khoảng 4&nbsp;m) ta không nghe thấy tiếng vang, dù vẫn có âm phản xạ từ tường?", "options": ["Vì tần số của âm phản xạ giảm xuống dưới 20&nbsp;Hz.", "Vì bề mặt bức tường trong phòng hấp thụ hết âm phản xạ.", "Vì âm phản xạ bị đồ đạc trong phòng hấp thụ hết.", "Vì âm phản xạ đến tai gần như cùng lúc với âm trực tiếp."], "explain": "Trong phòng nhỏ, quãng đường âm đi và về ngắn nên âm phản xạ tới tai sớm hơn <span class=\"math\"><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">15</span></span></span>&nbsp;s, tai không phân biệt được âm phản xạ với âm trực tiếp.", "graph": null, "correctIndex": 3}, {"id": 44, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Một người đứng cách vách núi đá phẳng một khoảng 68&nbsp;m và hét to. Biết tốc độ truyền âm trong không khí là 340&nbsp;m/s. Sau bao lâu kể từ lúc hét, người đó nghe thấy tiếng vang?", "options": ["0,8&nbsp;s.", "0,2&nbsp;s.", "0,4&nbsp;s.", "5,0&nbsp;s."], "explain": "Khoảng cách từ người đến vách núi là d = 68&nbsp;m. Sóng âm đi tới vách núi rồi dội lại tai nên quãng đường truyền âm là s = 2 · d = 2 · 68 = 136&nbsp;m. Thời gian nghe thấy tiếng vang: <span class=\"math\">t = <span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">v</span></span> = <span class=\"frac\"><span class=\"num\">136</span><span class=\"den\">340</span></span></span> = 0,4&nbsp;s.", "graph": null, "correctIndex": 2}, {"id": 45, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Trong trường hợp nào sau đây, âm thanh được xem là gây ra ô nhiễm tiếng ồn?", "options": ["Tiếng đàn piano êm dịu phát ra trong phòng trà buổi tối.", "Tiếng trống trường báo hiệu giờ ra chơi kéo dài vài giây.", "Tiếng máy khoan bê tông công suất lớn hoạt động liên tục nhiều giờ cạnh bệnh viện.", "Tiếng chuông báo thức reo trong 10 giây vào buổi sáng để đánh thức học sinh dậy đi học."], "explain": "Ô nhiễm tiếng ồn xảy ra khi tiếng ồn to và kéo dài, gây ảnh hưởng xấu đến sức khỏe và hoạt động bình thường của con người.", "graph": null, "correctIndex": 2}, {"id": 46, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Để giảm tiếng ồn tại khu vực bệnh viện, người ta đặt biển báo “Cấm sử dụng còi xe” ở đoạn đường đi qua trước cổng. Biện pháp này thuộc nhóm cách thức chống ô nhiễm tiếng ồn nào?", "options": ["Ngăn không cho âm truyền tới tai.", "Tác động vào nguồn âm.", "Phân tán âm trên đường truyền.", "Hấp thụ âm thanh bằng vật liệu mềm xốp."], "explain": "Cấm bấm còi là tác động trực tiếp làm giảm hoặc loại bỏ âm thanh ngay từ nguồn phát, thuộc nhóm tác động vào nguồn âm (làm giảm độ to của nguồn âm).", "graph": null, "correctIndex": 1}, {"id": 47, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Trồng nhiều dải cây xanh có tán lá rậm xung quanh khu chung cư nằm gần khu công nghiệp giúp giảm tiếng ồn hiệu quả. Biện pháp này thuộc nhóm cách thức nào?", "options": ["Ngăn không cho âm truyền tới tai.", "Phân tán âm trên đường truyền.", "Tác động vào nguồn âm.", "Làm giảm tần số của tiếng ồn trên đường truyền."], "explain": "Tán lá cây xanh làm âm thanh bị phản xạ theo nhiều hướng khác nhau, thuộc nhóm phân tán âm trên đường truyền.", "graph": null, "correctIndex": 1}, {"id": 48, "lessonShort": "Bài 14", "lesson": "Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn", "chapterId": "ch4", "q": "Một thư viện nằm gần khu chợ đông đúc và ồn ào. Tổ hợp 3 biện pháp nào sau đây áp dụng đúng cả 3 nhóm cách thức chống ô nhiễm tiếng ồn (tác động vào nguồn âm – phân tán âm trên đường truyền – ngăn không cho âm truyền tới tai)?", "options": ["Giảm âm lượng loa ở chợ; trồng cây xanh quanh thư viện; lắp cửa kính cách âm.", "Đóng kín tất cả cửa gỗ; lắp thêm cửa kính hai lớp; phát nút bịt tai cho người đọc.", "Trồng nhiều cây xanh; làm tường rào gồ ghề; treo thêm rèm dày ở hành lang.", "Dán biển đi nhẹ nói khẽ; tắt chuông điện thoại; nhắc nhở không nói chuyện lớn."], "explain": "Giảm âm lượng loa là tác động vào nguồn âm (làm giảm độ to của nguồn âm); trồng cây xanh là phân tán âm trên đường truyền; lắp cửa kính cách âm là ngăn không cho âm truyền tới tai.", "graph": null, "correctIndex": 0}, {"id": 49, "lessonShort": "Bài 15", "lesson": "Bài 15. Năng lượng ánh sáng. Tia sáng, vùng tối", "chapterId": "ch5", "q": "Khi phơi quần áo ướt ngoài trời nắng hoặc sử dụng bình nước nóng năng lượng mặt trời, năng lượng ánh sáng mặt trời đã chuyển hóa trực tiếp thành dạng năng lượng nào?", "options": ["Động năng.", "Hóa năng.", "Nhiệt năng.", "Điện năng."], "explain": "Ánh sáng mặt trời làm nóng nước và làm bay hơi nước trong quần áo, tức năng lượng ánh sáng đã chuyển hóa thành nhiệt năng.", "graph": null, "correctIndex": 2}, {"id": 50, "lessonShort": "Bài 15", "lesson": "Bài 15. Năng lượng ánh sáng. Tia sáng, vùng tối", "chapterId": "ch5", "q": "Trong quang học, quy ước biểu diễn một tia sáng như thế nào là đúng?", "options": ["Một đường thẳng có mũi tên chỉ chiều truyền của ánh sáng.", "Một đoạn thẳng nét liền không có mũi tên.", "Một đường cong nét đứt có mũi tên chỉ chiều truyền.", "Hai đường thẳng song song không có mũi tên."], "explain": "Ánh sáng truyền theo đường thẳng nên tia sáng được biểu diễn bằng một đường thẳng có mũi tên chỉ chiều truyền ánh sáng.", "graph": null, "correctIndex": 0}, {"id": 51, "lessonShort": "Bài 15", "lesson": "Bài 15. Năng lượng ánh sáng. Tia sáng, vùng tối", "chapterId": "ch5", "q": "Để tạo ra mô hình một tia sáng trong thí nghiệm với đèn pin, người ta làm cách nào sau đây?", "options": ["Chiếu trực tiếp toàn bộ chùm sáng rộng của đèn pin lên một tấm màn trắng đặt xa.", "Dùng miếng bìa khoét lỗ nhỏ che trước đèn pin để tạo vệt sáng hẹp đi là là trên màn hứng.", "Bật đèn pin chiếu thẳng vuông góc vào một tấm gương phẳng lớn.", "Đặt một vật cản sáng nhỏ trước đèn pin để tạo bóng đen trên màn hứng."], "explain": "Cho ánh sáng đèn pin đi qua lỗ nhỏ trên bìa tạo thành chùm sáng rất hẹp, thẳng đi là là trên màn hứng được coi là mô hình một tia sáng.", "graph": null, "correctIndex": 1}, {"id": 52, "lessonShort": "Bài 15", "lesson": "Bài 15. Năng lượng ánh sáng. Tia sáng, vùng tối", "chapterId": "ch5", "q": "Trong trò chơi tạo bóng trên tường, khi chiếu ánh sáng từ bóng đèn pin (nguồn sáng hẹp) thì bóng bàn tay sắc nét, còn khi dùng bóng đèn ống dài (nguồn sáng rộng) thì viền bóng bị mờ. Vì sao?", "options": ["Vì bóng đèn ống phát ra ánh sáng mạnh hơn nên làm nhòe đường viền của bóng trên tường.", "Vì nguồn sáng rộng chỉ tạo ra vùng tối không hoàn toàn mà không có vùng tối ở giữa.", "Vì nguồn sáng rộng tạo thêm vùng tối không hoàn toàn bao quanh vùng tối ở giữa.", "Vì bóng đèn ống tạo ra chùm sáng hội tụ còn bóng đèn pin tạo ra chùm sáng song song."], "explain": "Nguồn sáng hẹp tạo vùng tối có ranh giới rõ; nguồn sáng rộng tạo vùng tối ở giữa và vùng tối không hoàn toàn (nhận được một phần ánh sáng) bao quanh nên viền bóng mờ.", "graph": null, "correctIndex": 2}, {"id": 53, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Trong hiện tượng phản xạ ánh sáng trên gương phẳng, mặt phẳng tới là mặt phẳng chứa hai yếu tố nào sau đây?", "options": ["Mặt gương phẳng và tia sáng tới.", "Mặt gương phẳng và đường pháp tuyến tại điểm tới.", "Tia sáng tới và pháp tuyến của gương tại điểm tới.", "Tia sáng phản xạ và mặt gương phẳng."], "explain": "Mặt phẳng tới được xác định bởi tia sáng tới và đường pháp tuyến với gương tại điểm tới.", "graph": null, "correctIndex": 2}, {"id": 54, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Chiếu một tia sáng vuông góc với mặt gương phẳng (góc tới i = 0°). Tia sáng phản xạ sẽ có hướng như thế nào?", "options": ["Trùng với tia sáng tới nhưng ngược chiều (góc phản xạ i' = 0°).", "Bị gương hấp thụ hoàn toàn nên không có tia sáng phản xạ.", "Hợp với pháp tuyến một góc 45°.", "Đi là là sát trên mặt gương phẳng (góc phản xạ i' = 90°)."], "explain": "Khi tia tới vuông góc mặt gương thì tia tới trùng pháp tuyến (i = 0°). Theo định luật phản xạ ánh sáng, i' = i = 0° nên tia phản xạ truyền ngược lại theo đúng đường tia tới.", "graph": null, "correctIndex": 0}, {"id": 55, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Khi tăng góc tới i từ 20° lên 50° đối với một gương phẳng cố định thì góc phản xạ i' thay đổi như thế nào?", "options": ["Tăng từ 20° lên 50°.", "Tăng từ 40° lên 100°.", "Giảm từ 50° xuống 20°.", "Giữ nguyên không đổi bằng 20°."], "explain": "Theo định luật phản xạ ánh sáng, góc phản xạ luôn bằng góc tới (i' = i), nên khi i tăng từ 20° lên 50° thì i' cũng tăng từ 20° lên 50°.", "graph": null, "correctIndex": 0}, {"id": 56, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Hiện tượng nào sau đây là ví dụ về phản xạ khuếch tán?", "options": ["Nhìn thấy ảnh bàn tay rõ nét trên bề mặt tấm inox đánh bóng như gương.", "Nhìn thấy bức tường vôi nhám sáng đều dưới ánh sáng nhưng không thấy ảnh của mình.", "Nhìn thấy ảnh của chiếc đèn trần in rõ nét trên mặt bàn kính phẳng nhẵn.", "Nhìn thấy rõ ảnh khuôn mặt mình khi soi vào tấm gương phẳng."], "explain": "Bề mặt tường vôi gồ ghề, nhám làm chùm tia sáng song song bị phản xạ theo mọi hướng (phản xạ khuếch tán) nên không tạo ảnh rõ nét.", "graph": null, "correctIndex": 1}, {"id": 57, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Vì sao khi đặt một trang sách dưới ánh đèn, ta có thể đọc rõ chữ trên trang sách từ nhiều góc nhìn khác nhau, còn khi soi gương phẳng ta chỉ thấy ảnh của một vật ở hướng nhất định?", "options": ["Vì trang giấy xảy ra phản xạ khuếch tán, còn mặt gương phẳng xảy ra phản xạ (gương phẳng).", "Vì mặt gương phẳng xảy ra phản xạ khuếch tán, còn trang giấy nhám xảy ra phản xạ (gương phẳng).", "Vì trang giấy nhám tuân theo định luật phản xạ ánh sáng, còn mặt gương phẳng không tuân theo định luật này.", "Vì trang giấy tự phát ra ánh sáng theo mọi hướng, còn gương phẳng chỉ phản xạ ánh sáng."], "explain": "Trên mặt giấy nhám xảy ra phản xạ khuếch tán nên ánh sáng phản xạ tỏa ra mọi hướng giúp ta nhìn rõ từ nhiều góc; còn mặt gương phẳng xảy ra phản xạ (gương phẳng) nên tia phản xạ chỉ đi theo một hướng xác định.", "graph": null, "correctIndex": 0}, {"id": 58, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Chiếu một tia sáng tới mặt gương phẳng với góc tới i = 30°. Góc hợp bởi tia sáng tới và tia sáng phản xạ bằng bao nhiêu?", "options": ["60°.", "120°.", "30°.", "90°."], "explain": "Theo định luật phản xạ ánh sáng: i' = i = 30°. Góc giữa tia tới và tia phản xạ là i + i' = 30° + 30° = 60°.", "graph": null, "correctIndex": 0}, {"id": 59, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Chiếu một tia sáng tới mặt gương phẳng sao cho tia tới hợp với mặt gương một góc 25°. Góc phản xạ i' bằng bao nhiêu?", "options": ["50°.", "130°.", "65°.", "25°."], "explain": "Pháp tuyến vuông góc mặt gương nên góc tới i = 90° − 25° = 65°. Theo định luật phản xạ ánh sáng, góc phản xạ i' = i = 65°.", "graph": null, "correctIndex": 2}, {"id": 60, "lessonShort": "Bài 16", "lesson": "Bài 16. Sự phản xạ ánh sáng", "chapterId": "ch5", "q": "Trong thí nghiệm với gương phẳng, người ta đo được góc hợp bởi tia sáng tới và tia sáng phản xạ là 100°. Góc hợp bởi tia sáng phản xạ và mặt gương phẳng bằng bao nhiêu?", "options": ["50°.", "20°.", "100°.", "40°."], "explain": "Vì i + i' = 100° và i' = i nên i' = 50°. Góc giữa tia phản xạ và mặt gương là 90° − 50° = 40°.", "graph": null, "correctIndex": 3}];
+
+  const GRAPHS = {
+    fig1: { svg: "<svg viewBox=\"0 0 360 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"\u0110\u1ed3 th\u1ecb qu\u00e3ng \u0111\u01b0\u1eddng - th\u1eddi gian H\u00ecnh 1\">\n  <defs>\n    <marker id=\"arr1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"48\" y1=\"178\" x2=\"332\" y2=\"178\" stroke=\"#0f172a\" stroke-width=\"1.8\" marker-end=\"url(#arr1)\"/>\n  <line x1=\"48\" y1=\"178\" x2=\"48\" y2=\"18\" stroke=\"#0f172a\" stroke-width=\"1.8\" marker-end=\"url(#arr1)\"/>\n  <g stroke=\"#64748b\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\">\n    <line x1=\"120\" y1=\"178\" x2=\"120\" y2=\"134\"/><line x1=\"48\" y1=\"134\" x2=\"120\" y2=\"134\"/>\n    <line x1=\"192\" y1=\"178\" x2=\"192\" y2=\"90\"/><line x1=\"48\" y1=\"90\" x2=\"192\" y2=\"90\"/>\n    <line x1=\"228\" y1=\"178\" x2=\"228\" y2=\"90\"/>\n    <line x1=\"300\" y1=\"178\" x2=\"300\" y2=\"46\"/><line x1=\"48\" y1=\"46\" x2=\"300\" y2=\"46\"/>\n  </g>\n  <polyline points=\"48,178 120,134 192,90 228,90 300,46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n  <circle cx=\"120\" cy=\"134\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"192\" cy=\"90\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"228\" cy=\"90\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"300\" cy=\"46\" r=\"4\" fill=\"#0f172a\"/>\n  <g font-family=\"system-ui,-apple-system,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">\n    <text x=\"110\" y=\"124\">A</text>\n    <text x=\"184\" y=\"79\">B</text>\n    <text x=\"228\" y=\"79\">C</text>\n    <text x=\"298\" y=\"35\">D</text>\n    <text x=\"58\" y=\"24\">s (km)</text>\n    <text x=\"322\" y=\"198\">t (h)</text>\n  </g>\n  <g stroke=\"#0f172a\" stroke-width=\"1.3\">\n    <line x1=\"120\" y1=\"178\" x2=\"120\" y2=\"183\"/>\n    <line x1=\"192\" y1=\"178\" x2=\"192\" y2=\"183\"/>\n    <line x1=\"228\" y1=\"178\" x2=\"228\" y2=\"183\"/>\n    <line x1=\"300\" y1=\"178\" x2=\"300\" y2=\"183\"/>\n    <line x1=\"43\" y1=\"134\" x2=\"48\" y2=\"134\"/>\n    <line x1=\"43\" y1=\"90\" x2=\"48\" y2=\"90\"/>\n    <line x1=\"43\" y1=\"46\" x2=\"48\" y2=\"46\"/>\n  </g>\n  <g font-family=\"system-ui,-apple-system,sans-serif\" font-size=\"12.5\" fill=\"#1e293b\" text-anchor=\"middle\">\n    <text x=\"38\" y=\"194\">0</text>\n    <text x=\"120\" y=\"198\">1</text>\n    <text x=\"192\" y=\"198\">2</text>\n    <text x=\"228\" y=\"198\">2,5</text>\n    <text x=\"300\" y=\"198\">3,5</text>\n  </g>\n  <g font-family=\"system-ui,-apple-system,sans-serif\" font-size=\"12.5\" fill=\"#1e293b\" text-anchor=\"end\">\n    <text x=\"39\" y=\"138\">5</text>\n    <text x=\"39\" y=\"94\">10</text>\n    <text x=\"39\" y=\"50\">15</text>\n  </g>\n</svg>", caption: "Hình 1" },
+    fig2: { svg: "<svg viewBox=\"0 0 360 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"\u0110\u1ed3 th\u1ecb qu\u00e3ng \u0111\u01b0\u1eddng - th\u1eddi gian H\u00ecnh 2\">\n  <defs>\n    <marker id=\"arr2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/>\n    </marker>\n  </defs>\n  <line x1=\"52\" y1=\"178\" x2=\"334\" y2=\"178\" stroke=\"#0f172a\" stroke-width=\"1.8\" marker-end=\"url(#arr2)\"/>\n  <line x1=\"52\" y1=\"178\" x2=\"52\" y2=\"18\" stroke=\"#0f172a\" stroke-width=\"1.8\" marker-end=\"url(#arr2)\"/>\n  <g stroke=\"#64748b\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\">\n    <line x1=\"136\" y1=\"178\" x2=\"136\" y2=\"139\"/><line x1=\"52\" y1=\"139\" x2=\"136\" y2=\"139\"/>\n    <line x1=\"304\" y1=\"178\" x2=\"304\" y2=\"45.4\"/><line x1=\"52\" y1=\"45.4\" x2=\"304\" y2=\"45.4\"/>\n  </g>\n  <polyline points=\"52,178 136,139 304,45.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n  <circle cx=\"136\" cy=\"139\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"304\" cy=\"45.4\" r=\"4\" fill=\"#0f172a\"/>\n  <g font-family=\"system-ui,-apple-system,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">\n    <text x=\"124\" y=\"128\">A</text>\n    <text x=\"304\" y=\"35\">B</text>\n    <text x=\"62\" y=\"24\">s (km)</text>\n    <text x=\"324\" y=\"198\">t (h)</text>\n  </g>\n  <g stroke=\"#0f172a\" stroke-width=\"1.3\">\n    <line x1=\"136\" y1=\"178\" x2=\"136\" y2=\"183\"/>\n    <line x1=\"220\" y1=\"178\" x2=\"220\" y2=\"183\"/>\n    <line x1=\"304\" y1=\"178\" x2=\"304\" y2=\"183\"/>\n    <line x1=\"47\" y1=\"139\" x2=\"52\" y2=\"139\"/>\n    <line x1=\"47\" y1=\"100\" x2=\"52\" y2=\"100\"/>\n    <line x1=\"47\" y1=\"45.4\" x2=\"52\" y2=\"45.4\"/>\n  </g>\n  <g font-family=\"system-ui,-apple-system,sans-serif\" font-size=\"12.5\" fill=\"#1e293b\" text-anchor=\"middle\">\n    <text x=\"42\" y=\"194\">0</text>\n    <text x=\"136\" y=\"198\">1</text>\n    <text x=\"220\" y=\"198\">2</text>\n    <text x=\"304\" y=\"198\">3</text>\n  </g>\n  <g font-family=\"system-ui,-apple-system,sans-serif\" font-size=\"12.5\" fill=\"#1e293b\" text-anchor=\"end\">\n    <text x=\"43\" y=\"143\">50</text>\n    <text x=\"43\" y=\"104\">100</text>\n    <text x=\"43\" y=\"49.4\">170</text>\n  </g>\n</svg>", caption: "Hình 2" }
+  };
+
+  const LETTERS = ["A", "B", "C", "D"];
+  const STORAGE_WRONG = "khtn7_cki_wrong_ids_v5";
+  const STORAGE_MASTERED = "khtn7_cki_mastered_ids_v5";
+
+  function loadSet(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveSet(key, setObj) {
+    try {
+      localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+    } catch (e) {}
+  }
+
+  let wrongStore = loadSet(STORAGE_WRONG);
+  let masteredStore = loadSet(STORAGE_MASTERED);
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function stripHtml(html) {
+    return html.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ");
+  }
+
+  let session = {
+    modeKey: "",
+    modeTitle: "",
+    showGrade10: false,
+    items: [],
+    currentIndex: 0,
+    score: 0
+  };
+
+  const viewHome = document.getElementById("view-home");
+  const viewQuiz = document.getElementById("view-quiz");
+  const viewResult = document.getElementById("view-result");
+
+  const masteredCountEl = document.getElementById("mastered-count");
+  const btnResetProgress = document.getElementById("btn-reset-progress");
+  const btnExam28 = document.getElementById("btn-exam-28");
+  const btnPracticeAll = document.getElementById("btn-practice-all");
+  const btnReviewWrong = document.getElementById("btn-review-wrong");
+  const wrongBadge = document.getElementById("wrong-badge");
+  const chapterListEl = document.getElementById("chapter-list");
+
+  const topbarCard = document.getElementById("topbar-card");
+  const btnBackHome = document.getElementById("btn-back-home");
+  const topbarMode = document.getElementById("topbar-mode");
+  const statPos = document.getElementById("stat-pos");
+  const jumpPanel = document.getElementById("jump-panel");
+  const jumpGrid = document.getElementById("jump-grid");
+  const btnCloseJump = document.getElementById("btn-close-jump");
+  const statScore = document.getElementById("stat-score");
+  const progressFill = document.getElementById("progress-fill");
+  const quizCard = document.getElementById("quiz-card");
+  const qPill = document.getElementById("q-pill");
+  const qStatusPill = document.getElementById("q-status-pill");
+  const qText = document.getElementById("q-text");
+  const qGraph = document.getElementById("q-graph");
+  const optionsWrap = document.getElementById("options-wrap");
+  const feedbackBox = document.getElementById("feedback-box");
+  const feedbackStatus = document.getElementById("feedback-status");
+  const btnToggleExp = document.getElementById("btn-toggle-exp");
+  const explainContent = document.getElementById("explain-content");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+
+  const resultTitle = document.getElementById("result-title");
+  const resultScore = document.getElementById("result-score");
+  const resultGrade = document.getElementById("result-grade");
+  const resultPct = document.getElementById("result-pct");
+  const btnRetry = document.getElementById("btn-retry");
+  const btnResultWrong = document.getElementById("btn-result-wrong");
+  const btnResultHome = document.getElementById("btn-result-home");
+  const wrongSectionLabel = document.getElementById("wrong-section-label");
+  const wrongListEl = document.getElementById("wrong-list");
+
+  function canJumpQuestions() {
+    return session.modeKey === "practice_all";
+  }
+
+  function closeJumpPanel() {
+    jumpPanel.classList.add("hidden");
+    statPos.setAttribute("aria-expanded", "false");
+  }
+
+  function renderJumpGrid() {
+    jumpGrid.innerHTML = "";
+    session.items.forEach(function(it, i) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "jump-item";
+      if (i === session.currentIndex) {
+        btn.classList.add("current");
+      } else if (it.selectedIdx !== null) {
+        btn.classList.add(it.selectedIdx === it.correctIdx ? "is-ok" : "is-err");
+      }
+      btn.textContent = String(i + 1);
+      btn.addEventListener("click", function() {
+        session.currentIndex = i;
+        closeJumpPanel();
+        renderQuestion();
+        window.scrollTo(0, 0);
+      });
+      jumpGrid.appendChild(btn);
+    });
+  }
+
+  function showView(name) {
+    closeJumpPanel();
+    viewHome.classList.toggle("hidden", name !== "home");
+    viewQuiz.classList.toggle("hidden", name !== "quiz");
+    viewResult.classList.toggle("hidden", name !== "result");
+    window.scrollTo(0, 0);
+  }
+
+  function renderHome() {
+    masteredCountEl.textContent = String(masteredStore.size);
+
+    const wc = wrongStore.size;
+    wrongBadge.textContent = wc + " câu sai";
+    wrongBadge.classList.toggle("warn", wc > 0);
+    btnReviewWrong.disabled = wc === 0;
+
+    chapterListEl.innerHTML = "";
+    CHAPTERS.forEach(function(ch) {
+      const chQuestions = QUESTIONS.filter(function(q) { return q.chapterId === ch.id; });
+      const done = chQuestions.filter(function(q) { return masteredStore.has(q.id); }).length;
+      const total = chQuestions.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chapter-card";
+      btn.innerHTML =
+        '<h3 class="chapter-title">' + ch.title + '</h3>' +
+        '<div class="chapter-meta">' + ch.lessonRange + ' • ' + total + ' câu (' + ch.qRange + ')</div>' +
+        '<div class="chapter-footer">' +
+          '<div class="chapter-prog-wrap">' +
+            '<div class="chapter-prog-text">Hoàn thành: ' + done + '/' + total + ' (' + pct + '%)</div>' +
+            '<div class="chapter-bar-track"><div class="chapter-bar-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>' +
+          '<span class="chapter-arrow" aria-hidden="true">→</span>' +
+        '</div>';
+
+      btn.addEventListener("click", function() {
+        startSession("chapter:" + ch.id, ch.short, chQuestions, false, false);
+      });
+      chapterListEl.appendChild(btn);
+    });
+
+    showView("home");
+  }
+
+  function buildSessionItems(sourceQuestions, shuffleQuestions) {
+    const list = shuffleQuestions ? shuffle(sourceQuestions) : sourceQuestions.slice();
+    return list.map(function(q) {
+      const indexedOpts = q.options.map(function(html, idx) {
+        return { html: html, isCorrect: idx === q.correctIndex };
+      });
+      const shuffledOpts = shuffle(indexedOpts);
+      const newCorrectIdx = shuffledOpts.findIndex(function(o) { return o.isCorrect; });
+      return {
+        raw: q,
+        shuffledOpts: shuffledOpts,
+        correctIdx: newCorrectIdx,
+        selectedIdx: null,
+        showExp: false,
+        expRead: false
+      };
+    });
+  }
+
+  function startSession(modeKey, modeTitle, sourceQuestions, shuffleQuestions, showGrade10) {
+    if (!sourceQuestions.length) return;
+    session = {
+      modeKey: modeKey,
+      modeTitle: modeTitle,
+      showGrade10: Boolean(showGrade10),
+      items: buildSessionItems(sourceQuestions, shuffleQuestions),
+      currentIndex: 0,
+      score: 0
+    };
+    topbarMode.textContent = modeTitle;
+    showView("quiz");
+    renderQuestion();
+  }
+
+  function applySmartCompact(item) {
+    quizCard.classList.remove("compact-sm", "compact-xs");
+    const qLen = stripHtml(item.raw.q).length;
+    const optsLen = item.shuffledOpts.reduce(function(sum, o) {
+      return sum + stripHtml(o.html).length;
+    }, 0);
+    const total = qLen + optsLen + (item.raw.graph ? 190 : 0);
+    if (total > 330) {
+      quizCard.classList.add("compact-xs");
+    } else if (total > 230) {
+      quizCard.classList.add("compact-sm");
+    }
+  }
+
+  function isNextLockedForCurrentMode() {
+    return session.modeKey.indexOf("chapter:") === 0;
+  }
+
+  function updateNavButtons() {
+    const total = session.items.length;
+    const idx = session.currentIndex;
+    const item = session.items[idx];
+    btnPrev.disabled = idx === 0;
+    btnNext.textContent = (idx === total - 1) ? "Xem kết quả" : "Câu sau →";
+    // Chỉ khóa nút Câu sau ở chế độ Ôn tập theo từng chương (phải chọn đáp án và chạm mở "Đọc để nhớ")
+    if (isNextLockedForCurrentMode()) {
+      btnNext.disabled = !(item.selectedIdx !== null && item.expRead);
+    } else {
+      btnNext.disabled = false;
+    }
+  }
+
+  function renderQuestion() {
+    const total = session.items.length;
+    const idx = session.currentIndex;
+    const item = session.items[idx];
+    const answered = item.selectedIdx !== null;
+
+    if (canJumpQuestions()) {
+      statPos.textContent = "Câu " + (idx + 1) + "/" + total + " ▾";
+      statPos.disabled = false;
+      statPos.classList.add("jumpable");
+      statPos.title = "Bấm để chọn nhanh câu hỏi";
+      if (!jumpPanel.classList.contains("hidden")) {
+        renderJumpGrid();
+      }
+    } else {
+      statPos.textContent = "Câu " + (idx + 1) + "/" + total;
+      statPos.disabled = true;
+      statPos.classList.remove("jumpable");
+      statPos.title = "";
+      closeJumpPanel();
+    }
+    statScore.textContent = "Đúng: " + session.score;
+    progressFill.style.width = (((idx + 1) / total) * 100) + "%";
+
+    qPill.textContent = "Câu " + item.raw.id + " – " + item.raw.lessonShort;
+
+    qStatusPill.classList.remove("hidden", "mastered", "review");
+    if (answered) {
+      if (item.selectedIdx === item.correctIdx) {
+        qStatusPill.textContent = "Đã thuộc";
+        qStatusPill.classList.add("mastered");
+      } else {
+        qStatusPill.textContent = "Cần ôn lại";
+        qStatusPill.classList.add("review");
+      }
+    } else if (wrongStore.has(item.raw.id)) {
+      qStatusPill.textContent = "Cần ôn lại";
+      qStatusPill.classList.add("review");
+    } else if (masteredStore.has(item.raw.id)) {
+      qStatusPill.textContent = "Đã thuộc";
+      qStatusPill.classList.add("mastered");
+    } else {
+      qStatusPill.classList.add("hidden");
+    }
+
+    qText.innerHTML = item.raw.q;
+
+    if (item.raw.graph && GRAPHS[item.raw.graph]) {
+      const g = GRAPHS[item.raw.graph];
+      qGraph.innerHTML = g.svg + '<div class="q-graph-cap">' + g.caption + '</div>';
+      qGraph.classList.remove("hidden");
+    } else {
+      qGraph.innerHTML = "";
+      qGraph.classList.add("hidden");
+    }
+
+    applySmartCompact(item);
+
+    optionsWrap.innerHTML = "";
+    item.shuffledOpts.forEach(function(opt, oIdx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      let markHtml = "";
+      if (answered) {
+        btn.disabled = true;
+        if (oIdx === item.correctIdx) {
+          btn.classList.add("correct");
+          markHtml = '<span class="opt-mark">Đúng</span>';
+        } else if (oIdx === item.selectedIdx) {
+          btn.classList.add("wrong");
+          markHtml = '<span class="opt-mark">Sai</span>';
+        }
+      } else {
+        btn.addEventListener("click", function() {
+          selectOption(oIdx);
+        });
+      }
+      btn.innerHTML =
+        '<span class="opt-key">' + LETTERS[oIdx] + '</span>' +
+        '<span class="opt-content">' + opt.html + '</span>' +
+        markHtml;
+      optionsWrap.appendChild(btn);
+    });
+
+    if (answered) {
+      const isRight = item.selectedIdx === item.correctIdx;
+      feedbackBox.classList.remove("hidden", "ok", "err");
+      feedbackBox.classList.add(isRight ? "ok" : "err");
+      feedbackStatus.innerHTML = isRight
+        ? "Đúng."
+        : 'Chưa đúng. <span class="nowrap">Đáp án: ' + LETTERS[item.correctIdx] + '.</span>';
+      explainContent.innerHTML = item.raw.explain;
+      explainContent.classList.toggle("hidden", !item.showExp);
+      btnToggleExp.textContent = item.showExp ? "Ẩn ghi nhớ" : "Đọc để nhớ";
+      btnToggleExp.classList.toggle("opened", item.expRead);
+    } else {
+      feedbackBox.classList.add("hidden");
+      explainContent.classList.add("hidden");
+    }
+
+    updateNavButtons();
+  }
+
+  function selectOption(oIdx) {
+    const item = session.items[session.currentIndex];
+    if (item.selectedIdx !== null) return;
+    item.selectedIdx = oIdx;
+    item.showExp = false;
+    item.expRead = false;
+
+    if (oIdx === item.correctIdx) {
+      session.score++;
+      masteredStore.add(item.raw.id);
+      saveSet(STORAGE_MASTERED, masteredStore);
+      if (wrongStore.has(item.raw.id)) {
+        wrongStore.delete(item.raw.id);
+        saveSet(STORAGE_WRONG, wrongStore);
+      }
+    } else {
+      wrongStore.add(item.raw.id);
+      saveSet(STORAGE_WRONG, wrongStore);
+      if (masteredStore.has(item.raw.id)) {
+        masteredStore.delete(item.raw.id);
+        saveSet(STORAGE_MASTERED, masteredStore);
+      }
+    }
+    renderQuestion();
+  }
+
+  function renderResult() {
+    const total = session.items.length;
+    const correct = session.score;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    resultTitle.textContent = "Kết quả: " + session.modeTitle;
+    resultScore.textContent = correct + " / " + total;
+    if (session.showGrade10 && total > 0) {
+      const grade = ((correct / total) * 10).toFixed(2).replace(".", ",");
+      resultGrade.textContent = "Điểm thang 10: " + grade + " điểm";
+      resultGrade.classList.remove("hidden");
+    } else {
+      resultGrade.classList.add("hidden");
+    }
+
+    const unansweredCount = session.items.filter(function(it) {
+      return it.selectedIdx === null;
+    }).length;
+    resultPct.textContent = "Tỉ lệ đúng: " + pct + "%" +
+      (unansweredCount > 0 ? " • Chưa chọn: " + unansweredCount + " câu" : "");
+
+    const reviewItems = session.items.filter(function(it) {
+      return it.selectedIdx === null || it.selectedIdx !== it.correctIdx;
+    });
+
+    btnResultWrong.disabled = reviewItems.length === 0;
+    btnResultWrong.textContent = reviewItems.length > 0
+      ? "Ôn câu chưa đúng (" + reviewItems.length + ")"
+      : "Ôn câu chưa đúng (0)";
+
+    wrongListEl.innerHTML = "";
+    if (reviewItems.length > 0) {
+      wrongSectionLabel.classList.remove("hidden");
+      reviewItems.forEach(function(it, i) {
+        const isSkipped = it.selectedIdx === null;
+        const card = document.createElement("div");
+        card.className = "wrong-card" + (isSkipped ? " skipped" : "");
+        const correctOptHtml = it.shuffledOpts[it.correctIdx].html;
+        card.innerHTML =
+          '<span class="wrong-tag">' + (isSkipped ? "Chưa trả lời" : "Chọn nhầm") + '</span>' +
+          '<div class="wrong-q">' + (i + 1) + '. ' + it.raw.q + '</div>' +
+          '<div class="wrong-ans">Đáp án đúng: ' + correctOptHtml + '</div>' +
+          '<div class="wrong-exp">Ghi nhớ: ' + it.raw.explain + '</div>';
+        wrongListEl.appendChild(card);
+      });
+    } else {
+      wrongSectionLabel.classList.add("hidden");
+    }
+
+    showView("result");
+  }
+
+  btnResetProgress.addEventListener("click", function() {
+    if (masteredStore.size === 0 && wrongStore.size === 0) return;
+    if (window.confirm("Bạn muốn đặt lại toàn bộ tiến độ ôn tập và danh sách câu sai?")) {
+      masteredStore.clear();
+      wrongStore.clear();
+      saveSet(STORAGE_MASTERED, masteredStore);
+      saveSet(STORAGE_WRONG, wrongStore);
+      renderHome();
+    }
+  });
+
+  btnExam28.addEventListener("click", function() {
+    const picked = shuffle(QUESTIONS).slice(0, 28);
+    startSession("exam_28", "Thi thử 28 câu", picked, false, true);
+  });
+
+  btnPracticeAll.addEventListener("click", function() {
+    startSession("practice_all", "Ôn toàn bộ", QUESTIONS, false, false);
+  });
+
+  btnReviewWrong.addEventListener("click", function() {
+    const list = QUESTIONS.filter(function(q) { return wrongStore.has(q.id); });
+    if (list.length) {
+      startSession("wrong_all", "Luyện câu sai", list, true, false);
+    }
+  });
+
+  btnBackHome.addEventListener("click", renderHome);
+
+  btnToggleExp.addEventListener("click", function() {
+    const item = session.items[session.currentIndex];
+    item.showExp = !item.showExp;
+    if (item.showExp) {
+      item.expRead = true;
+    }
+    explainContent.classList.toggle("hidden", !item.showExp);
+    btnToggleExp.textContent = item.showExp ? "Ẩn ghi nhớ" : "Đọc để nhớ";
+    btnToggleExp.classList.toggle("opened", item.expRead);
+    updateNavButtons();
+  });
+
+  statPos.addEventListener("click", function() {
+    if (!canJumpQuestions()) return;
+    const isHidden = jumpPanel.classList.contains("hidden");
+    if (isHidden) {
+      renderJumpGrid();
+      jumpPanel.classList.remove("hidden");
+      statPos.setAttribute("aria-expanded", "true");
+    } else {
+      closeJumpPanel();
+    }
+  });
+
+  btnCloseJump.addEventListener("click", closeJumpPanel);
+
+  document.addEventListener("click", function(e) {
+    if (!jumpPanel.classList.contains("hidden") && !topbarCard.contains(e.target)) {
+      closeJumpPanel();
+    }
+  });
+
+  btnPrev.addEventListener("click", function() {
+    closeJumpPanel();
+    if (session.currentIndex > 0) {
+      session.currentIndex--;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    }
+  });
+
+  btnNext.addEventListener("click", function() {
+    closeJumpPanel();
+    const item = session.items[session.currentIndex];
+    if (isNextLockedForCurrentMode() && !(item.selectedIdx !== null && item.expRead)) return;
+    if (session.currentIndex < session.items.length - 1) {
+      session.currentIndex++;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    } else {
+      renderResult();
+    }
+  });
+
+  btnRetry.addEventListener("click", function() {
+    if (session.modeKey === "exam_28") {
+      const picked = shuffle(QUESTIONS).slice(0, 28);
+      startSession("exam_28", "Thi thử 28 câu", picked, false, true);
+      return;
+    }
+    const rawList = session.items.map(function(it) { return it.raw; });
+    const shouldShuffle = session.modeKey === "wrong_all" || session.modeKey === "wrong_session";
+    startSession(session.modeKey, session.modeTitle, rawList, shouldShuffle, session.showGrade10);
+  });
+
+  btnResultWrong.addEventListener("click", function() {
+    const reviewRaws = session.items
+      .filter(function(it) { return it.selectedIdx === null || it.selectedIdx !== it.correctIdx; })
+      .map(function(it) { return it.raw; });
+    if (reviewRaws.length) {
+      startSession("wrong_session", "Luyện câu chưa đúng", reviewRaws, true, false);
+    }
+  });
+
+  btnResultHome.addEventListener("click", renderHome);
+
+  renderHome();
+})();
+</script>
+</body>
+</html>
