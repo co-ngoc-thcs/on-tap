@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>ÔN TẬP CUỐI KÌ I – KHTN 6</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-sub: #475569;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --green: #15803d;
+    --green-dark: #166534;
+    --green-bg: #ecfdf5;
+    --green-border: #86efac;
+    --red: #b91c1c;
+    --red-dark: #991b1b;
+    --red-bg: #fef2f2;
+    --red-border: #fca5a5;
+    --gray-pill: #f1f5f9;
+    --radius-card: 16px;
+    --radius-sm: 11px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.4;
+    min-height: 100%;
+  }
+
+  .app {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 12px 24px;
+  }
+
+  @media (min-width: 720px) {
+    .app {
+      max-width: 820px;
+      padding: 18px 20px 32px;
+    }
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Fraction CSS (offline math) */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.92em;
+    line-height: 1.1;
+  }
+  .frac-num {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 3px 1px;
+  }
+  .frac-den {
+    padding: 1px 3px 0;
+  }
+
+  /* ================= HOME VIEW ================= */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .hero-card {
+    padding: 20px 18px 16px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .hero-sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0 12px;
+  }
+
+  .hero-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--text-sub);
+  }
+
+  .mastered-num {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .btn-reset {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-sub);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-reset:hover {
+    color: var(--text);
+  }
+
+  .section-label {
+    margin: 18px 0 10px 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mode-card {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s ease, transform 0.1s ease;
+    display: block;
+  }
+
+  .mode-card:active {
+    transform: scale(0.99);
+    border-color: var(--blue-border);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pill-blue {
+    background: var(--blue-bg);
+    color: var(--blue);
+    border: 1px solid var(--blue-border);
+  }
+
+  .pill-gray {
+    background: var(--gray-pill);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+
+  .pill-green {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+
+  .mode-title {
+    margin: 10px 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .mode-desc {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+
+  .mode-cta {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* Chapter Cards */
+  .chap-card {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px 18px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s ease, transform 0.1s ease;
+    display: block;
+  }
+
+  .chap-card:active {
+    transform: scale(0.99);
+    border-color: var(--blue-border);
+  }
+
+  .chap-title {
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.32;
+  }
+
+  .chap-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .chap-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0 11px;
+  }
+
+  .chap-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .chap-prog-wrap {
+    flex: 1;
+    max-width: 240px;
+  }
+
+  .chap-prog-text {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+
+  .prog-track {
+    width: 100%;
+    height: 5px;
+    background: var(--gray-pill);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .chap-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  /* ================= QUIZ VIEW ================= */
+  .quiz-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .status-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px 8px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .btn-home {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .status-mode {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .status-count {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    white-space: nowrap;
+  }
+
+  .status-score {
+    background: var(--blue-bg);
+    color: var(--blue);
+    border: 1px solid var(--blue-border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-track {
+    width: 100%;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .status-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  /* Question Card */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 13px 13px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .q-text {
+    margin: 0 0 12px;
+    font-size: 19.5px;
+    font-weight: 700;
+    line-height: 1.34;
+    color: var(--text);
+    text-wrap: pretty;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 720px), (orientation: landscape) and (min-width: 640px) {
+    .options-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+    position: relative;
+  }
+
+  .opt-btn:not(:disabled):active {
+    background: #f8fafc;
+    border-color: var(--blue-border);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--gray-pill);
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .opt-body {
+    flex: 1;
+    font-size: 16.5px;
+    line-height: 1.30;
+    color: #1e293b;
+    text-wrap: pretty;
+    word-break: break-word;
+  }
+
+  .opt-tag {
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-left: 4px;
+    margin-top: 2px;
+    display: none;
+  }
+
+  /* Option states */
+  .opt-btn.is-correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+  .opt-btn.is-correct .opt-letter {
+    background: var(--green);
+    color: #ffffff;
+  }
+  .opt-btn.is-correct .opt-body {
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+  .opt-btn.is-correct .opt-tag {
+    display: inline-block;
+    color: var(--green);
+  }
+
+  .opt-btn.is-wrong {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+  .opt-btn.is-wrong .opt-letter {
+    background: var(--red);
+    color: #ffffff;
+  }
+  .opt-btn.is-wrong .opt-body {
+    color: var(--red-dark);
+    font-weight: 600;
+  }
+  .opt-btn.is-wrong .opt-tag {
+    display: inline-block;
+    color: var(--red);
+  }
+
+  .opt-btn.is-muted {
+    opacity: 0.72;
+  }
+
+  /* Smart Auto-Compact tiers for long questions/options */
+  .q-card.compact-sm .q-text {
+    font-size: 17.5px;
+    line-height: 1.32;
+    margin-bottom: 10px;
+  }
+  .q-card.compact-sm .options-grid {
+    gap: 7px;
+  }
+  .q-card.compact-sm .opt-btn {
+    padding: 8px 9px;
+  }
+  .q-card.compact-sm .opt-body {
+    font-size: 15px;
+    line-height: 1.28;
+  }
+
+  .q-card.compact-xs .q-text {
+    font-size: 16px;
+    line-height: 1.30;
+    margin-bottom: 8px;
+  }
+  .q-card.compact-xs .options-grid {
+    gap: 6px;
+  }
+  .q-card.compact-xs .opt-btn {
+    padding: 7px 8px;
+    gap: 8px;
+  }
+  .q-card.compact-xs .opt-letter {
+    width: 26px;
+    height: 26px;
+    font-size: 12.5px;
+  }
+  .q-card.compact-xs .opt-body {
+    font-size: 14px;
+    line-height: 1.26;
+  }
+
+  /* Feedback & Collapsible Explanation */
+  .feedback-box {
+    margin-top: 10px;
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    border: 1px solid transparent;
+  }
+
+  .feedback-box.fb-ok {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green-dark);
+  }
+
+  .feedback-box.fb-err {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-dark);
+  }
+
+  .fb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .fb-msg {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .btn-exp {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .fb-exp-body {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
+    font-size: 14.5px;
+    line-height: 1.42;
+    color: var(--text);
+  }
+
+  .fb-exp-body.open {
+    display: block;
+  }
+
+  /* Fixed Bottom Navigation Pair */
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .btn-nav {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-nav:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .btn-nav.is-finish {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+
+  /* ================= RESULT VIEW ================= */
+  .res-card {
+    padding: 22px 18px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .res-mode {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .res-score-big {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1.15;
+    margin: 6px 0;
+  }
+
+  .res-sub {
+    font-size: 15px;
+    color: var(--text-sub);
+    margin: 0 0 16px;
+  }
+
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-act {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+  }
+
+  .btn-act-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .wrong-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wrong-item {
+    padding: 14px 15px;
+  }
+
+  .wrong-q {
+    margin: 6px 0 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.38;
+  }
+
+  .wrong-ans {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+
+  .wrong-exp {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.42;
+  }
+
+  /* Toast message */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    max-width: 90%;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME VIEW -->
+  <section id="view-home">
+    <div class="card hero-card">
+      <h1 class="hero-title">ÔN TẬP CUỐI KÌ I – KHTN 6</h1>
+      <p class="hero-sub">Hệ thống 60 câu hỏi trắc nghiệm trọng tâm (Bài 12 – Bài 28)</p>
+      <div class="divider"></div>
+      <div class="hero-footer">
+        <div>Đã chinh phục: <span class="mastered-num" id="home-mastered">0</span>/60 câu</div>
+        <button type="button" class="btn-reset" id="btn-reset">Đặt lại tiến độ</button>
+      </div>
+    </div>
+
+    <div class="section-label">CHẾ ĐỘ LUYỆN TẬP</div>
+    <div class="stack">
+      <button type="button" class="mode-card" id="btn-mode-exam">
+        <span class="pill pill-blue">Trộn câu và đáp án</span>
+        <div class="mode-title">Thi thử 28 câu</div>
+        <div class="mode-desc">Bốc ngẫu nhiên 28 câu, chấm điểm thang 10 sau khi hoàn thành.</div>
+        <div class="mode-cta">Bắt đầu thi thử →</div>
+      </button>
+
+      <button type="button" class="mode-card" id="btn-mode-all">
+        <span class="pill pill-gray">Câu 1 – 60</span>
+        <div class="mode-title">Ôn toàn bộ 60 câu</div>
+        <div class="mode-desc">Luyện tuần tự từ Bài 12 đến Bài 28 không bỏ sót câu nào.</div>
+        <div class="mode-cta">Luyện tất cả →</div>
+      </button>
+
+      <button type="button" class="mode-card" id="btn-mode-wrong">
+        <span class="pill pill-gray" id="home-wrong-pill">0 câu sai</span>
+        <div class="mode-title">Luyện lại câu sai</div>
+        <div class="mode-desc">Tự động gom các câu từng chọn nhầm để ôn lại cho chắc.</div>
+        <div class="mode-cta">Ôn câu chưa thuộc →</div>
+      </button>
+    </div>
+
+    <div class="section-label">ÔN TẬP THEO TỪNG CHƯƠNG</div>
+    <div class="stack" id="chapter-list"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="quiz-wrap hidden">
+    <div class="status-card">
+      <div class="status-row">
+        <button type="button" class="btn-home" id="btn-quiz-home">← Trang chủ</button>
+        <div class="status-mode" id="quiz-mode-label">Chương III</div>
+        <div class="status-right">
+          <span class="status-count" id="quiz-count">Câu 1/14</span>
+          <span class="status-score" id="quiz-score">Đúng: 0</span>
+        </div>
+      </div>
+      <div class="status-track">
+        <div class="status-fill" id="quiz-prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q-card">
+      <div class="q-meta">
+        <span class="pill pill-blue" id="q-badge">Câu 1 – Bài 12</span>
+        <span class="pill pill-gray hidden" id="q-status">Cần ôn lại</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="feedback-box hidden" id="feedback-box">
+        <div class="fb-head">
+          <div class="fb-msg" id="fb-msg"></div>
+          <button type="button" class="btn-exp" id="btn-exp">Xem giải thích</button>
+        </div>
+        <div class="fb-exp-body" id="fb-exp-body"></div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn-nav" id="btn-prev">← Trước</button>
+      <button type="button" class="btn-nav" id="btn-next">Sau →</button>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="hidden">
+    <div class="card res-card">
+      <div class="res-mode" id="res-mode">KẾT QUẢ ÔN TẬP</div>
+      <div class="res-score-big" id="res-score-big">0/0</div>
+      <p class="res-sub" id="res-sub"></p>
+      <div class="res-actions">
+        <button type="button" class="btn-act btn-act-primary" id="btn-res-retry">Làm lại</button>
+        <button type="button" class="btn-act hidden" id="btn-res-wrong">Ôn câu sai</button>
+        <button type="button" class="btn-act" id="btn-res-home">← Trang chủ</button>
+      </div>
+    </div>
+    <div class="section-label hidden" id="res-wrong-title">DANH SÁCH CÂU LÀM SAI</div>
+    <div class="wrong-list" id="res-wrong-list"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "khtn6_cki_v1_progress";
+  const LETTERS = ["A", "B", "C", "D"];
+  const CHAPTERS = [{"id": 1, "short": "Chương III", "title": "Chương III: Vật liệu, nguyên liệu, nhiên liệu, lương thực – thực phẩm", "sub": "Bài 12 – 15 • 14 câu (Câu 1 – 14)"}, {"id": 2, "short": "Chương IV", "title": "Chương IV: Hỗn hợp. Tách chất ra khỏi hỗn hợp", "sub": "Bài 16 – 17 • 12 câu (Câu 15 – 26)"}, {"id": 3, "short": "Chương V", "title": "Chương V: Tế bào", "sub": "Bài 18 – 20 • 10 câu (Câu 27 – 36)"}, {"id": 4, "short": "Chương VI", "title": "Chương VI: Từ tế bào đến cơ thể", "sub": "Bài 22 – 23 • 8 câu (Câu 37 – 44)"}, {"id": 5, "short": "Chương VII", "title": "Chương VII: Đa dạng thế giới sống", "sub": "Bài 25 – 28 • 16 câu (Câu 45 – 60)"}];
+  const QUESTIONS = [{"id": 1, "ch": 1, "lesson": "Bài 12", "q": "Tính chất nào sau đây giúp nhôm và thép thường được dùng để chế tạo xoong, nồi và khung cửa?", "opts": ["Có tính đàn hồi rất cao và không bị ảnh hưởng bởi nhiệt độ.", "Dẫn nhiệt tốt, bền chắc và có thể dát mỏng hoặc uốn cong.", "Cách điện hoàn toàn, dẫn nhiệt kém và không thấm nước.", "Dẫn nhiệt kém, mềm dẻo và rất dễ vỡ khi bị va chạm."], "ans": 1, "exp": "Kim loại như nhôm, thép có tính dẫn nhiệt tốt, cứng, bền và có tính dẻo nên phù hợp làm dụng cụ nấu ăn và kết cấu xây dựng."}, {"id": 2, "ch": 1, "lesson": "Bài 12", "q": "Vật liệu nào sau đây trong suốt, không gỉ, cho ánh sáng truyền qua tốt nhưng giòn và dễ vỡ khi bị va đập mạnh?", "opts": ["Nhựa PVC.", "Thủy tinh.", "Cao su tổng hợp.", "Gỗ tự nhiên."], "ans": 1, "exp": "Thủy tinh có đặc tính trong suốt, không bị ăn mòn bởi nhiều hóa chất, dẫn nhiệt kém nhưng giòn và dễ vỡ."}, {"id": 3, "ch": 1, "lesson": "Bài 12", "q": "Khi sản xuất dây sạc điện thoại, phích cắm điện và cán xoong nấu ăn, người ta thường bọc bên ngoài lõi kim loại một lớp nhựa hoặc gỗ vì các vật liệu này", "opts": ["cách điện, dẫn nhiệt kém giúp đảm bảo an toàn khi cầm nắm.", "có độ cứng rất cao, chịu lực tốt và bền hơn nhiều so với kim loại.", "dẫn điện và dẫn nhiệt tốt giúp thiết bị hoạt động hiệu quả hơn.", "có khả năng truyền nhiệt nhanh giúp thức ăn mau chín hơn."], "ans": 0, "exp": "Nhựa và gỗ là vật liệu cách điện, dẫn nhiệt kém nên dùng làm vỏ bọc dây điện và tay cầm dụng cụ nấu ăn để đảm bảo an toàn."}, {"id": 4, "ch": 1, "lesson": "Bài 12", "q": "Lốp xe đạp, dây thun buộc tóc và găng tay bảo hộ thường được làm từ cao su nhờ tính chất đặc trưng nào của vật liệu này?", "opts": ["Trong suốt cho ánh sáng đi qua hoàn toàn.", "Dẫn điện tốt và có ánh kim sáng bóng.", "Cứng, giòn, không thấm nước và dẫn nhiệt tốt.", "Đàn hồi tốt, bền, không thấm nước và cách điện."], "ans": 3, "exp": "Cao su (tự nhiên hoặc nhân tạo) nổi bật với tính đàn hồi cao, bền, không thấm nước và cách điện nên phù hợp làm lốp xe, gioăng, găng tay."}, {"id": 5, "ch": 1, "lesson": "Bài 13", "q": "Quặng bauxite (bô-xít), đá vôi và cát trắng có điểm chung nào sau đây?", "opts": ["Đều là sản phẩm nhân tạo được tổng hợp hoàn toàn trong phòng thí nghiệm.", "Đều là nhiên liệu hóa thạch dùng để đốt cháy sinh nhiệt trong các nhà máy điện.", "Đều là nguyên liệu tự nhiên dùng để sản xuất ra các vật liệu hoặc sản phẩm.", "Đều là vật liệu đã qua chế biến dùng trực tiếp để xây dựng nhà cửa."], "ans": 2, "exp": "Nguyên liệu là vật liệu tự nhiên chưa qua xử lí và cần được chuyển hóa để tạo ra sản phẩm; quặng, đá vôi, cát trắng đều là nguyên liệu tự nhiên."}, {"id": 6, "ch": 1, "lesson": "Bài 13", "q": "Trong ngành xây dựng và sản xuất đồ gia dụng, cặp nguyên liệu – vật liệu tương ứng nào sau đây ĐÚNG?", "opts": ["Đất sét dùng làm nguyên liệu chính để sản xuất gạch ngói, gốm sứ.", "Đá vôi dùng làm nguyên liệu chính để sản xuất cao su và giấy viết.", "Quặng sắt dùng làm nguyên liệu chính để sản xuất thủy tinh trong suốt.", "Cát trắng dùng làm nguyên liệu chính để luyện ra gang và thép."], "ans": 0, "exp": "Đất sét dùng để sản xuất gạch ngói, gốm sứ; đá vôi dùng sản xuất vôi và xi măng; cát trắng dùng sản xuất thủy tinh; quặng sắt dùng để luyện gang, thép."}, {"id": 7, "ch": 1, "lesson": "Bài 14", "q": "Nhận xét nào sau đây ĐÚNG khi phân loại các nhiên liệu thông dụng theo thể tồn tại ở điều kiện thường?", "opts": ["Nhiên liệu rắn gồm củi, dầu hỏa; lỏng gồm xăng, cồn; khí gồm gas, than đá.", "Nhiên liệu rắn gồm than đá, xăng; lỏng gồm dầu diesel, biogas; khí gồm củi khô.", "Nhiên liệu rắn gồm than bùn, gas; lỏng gồm dầu hỏa, củi khô; khí gồm cồn.", "Nhiên liệu rắn gồm than đá, củi khô; lỏng gồm xăng, dầu hỏa; khí gồm biogas, gas."], "ans": 3, "exp": "Dựa vào trạng thái tồn tại, nhiên liệu chia làm 3 nhóm: rắn (than, củi), lỏng (xăng, dầu, cồn) và khí (gas, khí thiên nhiên, biogas)."}, {"id": 8, "ch": 1, "lesson": "Bài 14", "q": "Khi bàn về lợi ích của việc đậy kín nắp nồi trong quá trình đun nấu trên bếp gas hoặc bếp từ, nhận xét nào sau đây ĐÚNG?", "opts": ["Làm nước trong nồi chậm sôi hơn nhưng giúp giữ lại toàn bộ lượng nước ban đầu.", "Làm tăng lượng nhiệt thất thoát ra không khí xung quanh nên thức ăn lâu chín hơn.", "Chỉ giúp ngăn bụi bẩn rơi vào thức ăn chứ không ảnh hưởng đến thời gian đun nấu.", "Giúp giữ nhiệt tốt, thức ăn mau chín, tiết kiệm nhiên liệu và giữ vệ sinh thực phẩm."], "ans": 3, "exp": "Đậy nắp nồi mang lại 2 lợi ích lớn: giữ nhiệt giúp mau chín, tiết kiệm nhiên liệu và giữ vệ sinh an toàn cho thức ăn."}, {"id": 9, "ch": 1, "lesson": "Bài 14", "q": "Khi nói về cách sử dụng bếp gas tiết kiệm và hợp lí trong gia đình, nhận xét nào sau đây KHÔNG ĐÚNG?", "opts": ["Nên đổ thật nhiều nước ngập nồi dù chỉ luộc một ít rau để nhiệt truyền đều và tiết kiệm gas.", "Cần điều chỉnh ngọn lửa cháy xanh và vừa gọn với diện tích đáy nồi để nhiệt truyền hiệu quả nhất.", "Cần khóa van bình gas ngay sau khi đun nấu xong và thường xuyên kiểm tra độ kín của ống dẫn gas.", "Nên đặt bình gas thẳng đứng ở vị trí thông thoáng, cách xa các nguồn nhiệt trực tiếp."], "ans": 0, "exp": "Đổ quá nhiều nước khi chỉ luộc ít rau làm kéo dài thời gian đun sôi, gây tốn gas; 3 nhận xét còn lại đều là quy tắc dùng gas an toàn, tiết kiệm."}, {"id": 10, "ch": 1, "lesson": "Bài 14", "q": "Khi phân tích tác hại của việc sử dụng bếp than tổ ong hoặc bếp củi không hợp lí, nhận xét nào sau đây ĐÚNG?", "opts": ["Đốt than nơi kín gió giúp giữ nhiệt tốt, nhiên liệu cháy hoàn toàn và không sinh khói.", "Đốt than nơi kín gió làm cháy không hoàn toàn, sinh khói bụi và khí độc CO hại hô hấp.", "Khói từ bếp than tổ ong chỉ gây cay mắt thoáng qua chứ không ảnh hưởng đến sức khỏe.", "Than đá là nguồn tài nguyên tái tạo nhanh nên sử dụng nhiều không lo bị cạn kiệt."], "ans": 1, "exp": "Đốt nhiên liệu rắn nơi kín gió thiếu oxygen sinh khí độc CO gây ngạt thở, ngộ độc và ô nhiễm không khí, làm suy giảm tài nguyên."}, {"id": 11, "ch": 1, "lesson": "Bài 14", "q": "Để sử dụng nhiên liệu hiệu quả, tiết kiệm và thân thiện với môi trường trong sinh hoạt hằng ngày, nhận xét nào sau đây KHÔNG ĐÚNG?", "opts": ["Nên ưu tiên chuyển dần sang dùng các loại bếp tiết kiệm năng lượng hoặc nhiên liệu tái tạo như khí biogas, năng lượng mặt trời.", "Nên lựa chọn kích thước nồi, chảo phù hợp với vùng nấu và tắt bếp ngay khi vừa đun nấu xong.", "Nên giữ mức lửa lớn suốt thời gian ninh, hầm thức ăn dù nước trong nồi đã sôi mạnh.", "Cần đun nấu ở nơi thông thoáng để cung cấp đủ không khí cho nhiên liệu cháy hoàn toàn."], "ans": 2, "exp": "Giữ lửa lớn liên tục khi nước đã sôi mạnh gây thất thoát nhiệt và lãng phí nhiên liệu; 3 nhận xét còn lại đều đúng."}, {"id": 12, "ch": 1, "lesson": "Bài 14", "q": "An ninh năng lượng quốc gia hướng tới mục tiêu cốt lõi nào sau đây?", "opts": ["Chỉ tập trung khai thác than đá trong nước để hạ tối đa chi phí đầu tư.", "Đảm bảo nguồn năng lượng đầy đủ, ổn định, đa dạng và thân thiện môi trường.", "Ưu tiên nhập khẩu toàn bộ nhiên liệu từ nước ngoài thay vì phát triển trong nước.", "Hạn chế mọi hoạt động sản xuất công nghiệp để giảm tối đa lượng điện tiêu thụ."], "ans": 1, "exp": "An ninh năng lượng là sự đảm bảo đầy đủ năng lượng dưới nhiều dạng khác nhau, sạch và giá thành hợp lí cho phát triển kinh tế – xã hội."}, {"id": 13, "ch": 1, "lesson": "Bài 15", "q": "Nhóm nào sau đây chỉ gồm các loại lương thực giàu tinh bột (carbohydrate), cung cấp nguồn năng lượng chủ yếu cho cơ thể?", "opts": ["Gạo, khoai lang, sắn (khoai mì), ngô.", "Cá basa, thịt vịt, tôm sông, trứng gà.", "Rau muống, mồng tơi, cải ngọt, bí đao.", "Mỡ lợn, dầu mè, bơ thực vật, dầu đậu nành."], "ans": 0, "exp": "Lương thực là các sản phẩm nông nghiệp chứa hàm lượng lớn tinh bột như gạo, ngô, khoai, sắn."}, {"id": 14, "ch": 1, "lesson": "Bài 15", "q": "Trong bữa ăn hằng ngày của học sinh, nhóm thực phẩm nào giàu chất đạm (protein) giúp cơ thể phát triển chiều cao, cơ bắp và tái tạo tế bào?", "opts": ["Rau cải, cà rốt, bí đỏ và dưa leo.", "Dầu đậu nành, dầu mè, bơ và mỡ lợn.", "Gạo tẻ, khoai lang, ngô và mật ong.", "Thịt nạc, cá, trứng, sữa và các loại đậu."], "ans": 3, "exp": "Thịt, cá, trứng, sữa và các loại đậu là nguồn cung cấp chất đạm (protein) dồi dào cho cơ thể."}, {"id": 15, "ch": 2, "lesson": "Bài 16", "q": "Trường hợp nào sau đây là chất tinh khiết?", "opts": ["Không khí tự nhiên ngoài sân trường.", "Nước muối sinh lí dùng để súc miệng.", "Nước cất dùng để pha thuốc tiêm trong y tế.", "Nước cam vắt có thêm đường và đá viên."], "ans": 2, "exp": "Chất tinh khiết chỉ chứa một chất duy nhất; nước cất chỉ gồm nước, còn nước cam, nước muối, không khí đều là hỗn hợp."}, {"id": 16, "ch": 2, "lesson": "Bài 16", "q": "Khi hòa tan hoàn toàn một thìa đường cát vào cốc nước lọc để pha nước giải khát, phát biểu nào sau đây ĐÚNG?", "opts": ["Đường cát là dung môi, nước là chất tan và nước đường là chất tinh khiết.", "Nước là chất tan, đường cát là dung môi và nước đường là huyền phù.", "Đường cát là chất tan, nước là dung môi và nước đường là dung dịch.", "Đường cát là chất tan, nước là dung môi và nước đường là nhũ tương."], "ans": 2, "exp": "Trong dung dịch nước đường, đường bị hòa tan gọi là chất tan, nước hòa tan đường gọi là dung môi, hỗn hợp đồng nhất thu được gọi là dung dịch."}, {"id": 17, "ch": 2, "lesson": "Bài 16", "q": "Hỗn hợp nào sau đây là hỗn hợp đồng nhất?", "opts": ["Nước muối loãng đã khuấy tan hoàn toàn trong cốc.", "Hỗn hợp dầu ăn và nước được khuấy trộn trong cốc.", "Nước bột sắn dây pha với nước nguội để lắng.", "Nước phù sa lấy ở sông Tiền vào mùa nước nổi."], "ans": 0, "exp": "Hỗn hợp đồng nhất có thành phần giống nhau tại mọi vị trí trong toàn bộ hỗn hợp (như nước muối đã khuấy tan hoàn toàn)."}, {"id": 18, "ch": 2, "lesson": "Bài 16", "q": "Vì sao nước phù sa lấy từ sông hoặc nước bột sắn dây pha với nước lạnh được xếp vào loại huyền phù?", "opts": ["Vì các hạt chất rắn tan hoàn toàn vào nước tạo thành chất lỏng trong suốt.", "Vì gồm các chất khí hòa tan vào nước tạo thành hỗn hợp đồng nhất.", "Vì gồm các giọt chất lỏng không tan phân tán trong một chất lỏng khác.", "Vì gồm các hạt chất rắn nhỏ phân tán lơ lửng trong chất lỏng."], "ans": 3, "exp": "Huyền phù là hỗn hợp không đồng nhất gồm các hạt chất rắn phân tán lơ lửng trong chất lỏng."}, {"id": 19, "ch": 2, "lesson": "Bài 16", "q": "Hỗn hợp nào sau đây là nhũ tương?", "opts": ["Nước đường đã khuấy tan hoàn toàn.", "Nước có lẫn cát mịn khuấy đều.", "Hỗn hợp dầu ăn và nước khi lắc đều.", "Nước đá đang tan trong cốc nước tinh khiết."], "ans": 2, "exp": "Nhũ tương là hỗn hợp không đồng nhất gồm một hay nhiều chất lỏng phân tán trong môi trường chất lỏng nhưng không tan vào nhau (như dầu ăn trong nước, sữa)."}, {"id": 20, "ch": 2, "lesson": "Bài 16", "q": "Trên vỏ nhiều hộp sữa uống hoặc chai nước trái cây có ghi dòng chữ “Lắc đều trước khi sử dụng”. Ý nghĩa khoa học của hướng dẫn này là gì?", "opts": ["Vì chúng là hỗn hợp không đồng nhất, để yên dễ tách lớp hoặc lắng xuống nên cần lắc đều.", "Vì khi lắc mạnh, các chất bên trong sẽ tan hoàn toàn vào nhau tạo thành chất tinh khiết.", "Vì việc lắc đều giúp giải phóng hết khí bên trong, làm giảm độ ngọt và tăng vị thơm.", "Vì lắc đều giúp các chất dinh dưỡng bên trong tạo bọt khí để cơ thể dễ hấp thụ hơn."], "ans": 0, "exp": "Sữa và nước trái cây có thịt quả là nhũ tương hoặc huyền phù (hỗn hợp không đồng nhất), khi để yên dễ tách lớp hoặc lắng xuống nên cần lắc đều trước khi sử dụng."}, {"id": 21, "ch": 2, "lesson": "Bài 17", "q": "Trong thí nghiệm tách đất mịn ra khỏi hỗn hợp nước lẫn đất (SGK KHTN 6), thao tác thực hành nào sau đây ĐÚNG?", "opts": ["Đun sôi cốc nước lẫn đất trên bếp cho hạt đất bay hơi hết, còn lại nước trong.", "Gấp giấy lọc đặt vào phễu, rót từ từ nước đục qua phễu để thu nước trong bên dưới.", "Khuấy mạnh cốc nước lẫn đất rồi dùng phễu chiết xả lớp nước trong phía trên ra trước.", "Để yên cốc nước lẫn đất rồi dùng muỗng vớt hết lớp hạt đất nổi trên mặt nước."], "ans": 1, "exp": "Gấp giấy lọc đặt vào phễu và rót từ từ nước đục qua phễu giúp giữ lại hạt đất rắn không tan trên giấy lọc, thu được nước lọc trong ở cốc hứng."}, {"id": 22, "ch": 2, "lesson": "Bài 17", "q": "Khi đi đường vào những ngày nhiều bụi mịn, việc đeo khẩu trang y tế giúp bảo vệ đường hô hấp của chúng ta dựa trên nguyên tắc tách chất nào?", "opts": ["Phương pháp cô cạn.", "Phương pháp lọc.", "Phương pháp chiết.", "Phương pháp lắng gạn."], "ans": 1, "exp": "Khẩu trang y tế hoạt động như màng lọc, giữ lại các hạt bụi rắn có kích thước lớn hơn lỗ lọc và cho không khí sạch đi qua."}, {"id": 23, "ch": 2, "lesson": "Bài 17", "q": "Người dân làm muối ở vùng ven biển dẫn nước biển vào ruộng rồi phơi dưới ánh nắng mặt trời để nước bay hơi hết, thu lại muối ăn kết tinh. Cơ sở khoa học của phương pháp cô cạn này là gì?", "opts": ["Nước dễ bay hơi hơn muối ăn nên bay hơi trước, để lại muối ăn kết tinh.", "Muối ăn nhẹ hơn nước nên nổi lên trên bề mặt ruộng muối.", "Muối ăn có nhiệt độ sôi thấp hơn nước nên bay hơi trước.", "Muối ăn không tan trong nước nên bị giữ lại trên lớp cát."], "ans": 0, "exp": "Nước dễ bay hơi (có nhiệt độ sôi thấp hơn rất nhiều so với muối ăn) nên khi phơi nắng nước bay hơi hết, để lại muối ăn kết tinh."}, {"id": 24, "ch": 2, "lesson": "Bài 17", "q": "Trong thí nghiệm tách dầu ăn ra khỏi nước bằng phễu chiết (SGK KHTN 6), thứ tự thao tác nào sau đây đúng quy trình phòng thí nghiệm?", "opts": ["Rót hỗn hợp vào phễu chiết, lắc mạnh rồi mở khóa từ từ cho lớp dầu ăn chảy xuống trước.", "Rót hỗn hợp vào phễu chiết, để yên cho tách 2 lớp rồi mở khóa từ từ cho lớp dầu ăn ở dưới chảy ra.", "Rót hỗn hợp vào phễu chiết, để yên cho tách 2 lớp rồi mở khóa từ từ cho lớp nước ở dưới chảy hết.", "Rót hỗn hợp vào phễu chiết, đun nóng nhẹ phần phễu để nước bay hơi hết rồi thu lấy dầu ăn."], "ans": 2, "exp": "Dầu ăn không tan và nhẹ hơn nước nên nổi lên trên; để yên cho tách 2 lớp rồi mở khóa từ từ cho lớp nước phía dưới chảy xuống cốc, khi lớp dầu ăn chạm khóa thì vặn khóa lại."}, {"id": 25, "ch": 2, "lesson": "Bài 16", "q": "Để hòa tan một viên đường phèn vào cốc nước nhanh nhất, cách làm nào sau đây là hợp lí?", "opts": ["Cho nguyên viên đường phèn vào cốc nước lạnh rồi để yên trên bàn.", "Nghiền nhỏ viên đường phèn, cho vào nước nóng rồi dùng thìa khuấy đều.", "Cho nguyên viên đường phèn vào nước nóng rồi đậy kín nắp không khuấy.", "Nghiền nhỏ viên đường phèn, cho vào nước đá lạnh rồi để yên một lúc."], "ans": 1, "exp": "Chất rắn hòa tan trong nước nhanh hơn khi được nghiền nhỏ (tăng diện tích tiếp xúc), khuấy đều và tăng nhiệt độ của nước."}, {"id": 26, "ch": 2, "lesson": "Bài 17", "q": "Để thu được muối ăn sạch từ một mẫu muối ăn có lẫn cát (biết muối ăn tan trong nước còn cát không tan trong nước), trình tự các bước thực hiện đúng là", "opts": ["dùng phễu lọc khô để tách cát trước, sau đó hòa tan phần muối vào nước.", "hòa tan hỗn hợp vào nước cho muối tan hết, rồi dùng phễu chiết tách riêng cát.", "hòa tan hỗn hợp vào nước, lọc qua giấy lọc bỏ cát rồi cô cạn nước lọc lấy muối.", "cô cạn hỗn hợp trước, sau đó hòa tan phần rắn vào nước rồi lọc qua giấy lọc."], "ans": 2, "exp": "Hòa tan hỗn hợp vào nước (muối tan, cát không tan), lọc qua giấy lọc để giữ lại cát rồi cô cạn phần nước lọc để thu lại muối ăn."}, {"id": 27, "ch": 3, "lesson": "Bài 18", "q": "Vì sao tế bào được coi là đơn vị cơ bản của sự sống?", "opts": ["Vì tế bào có kích thước cố định và không bao giờ thay đổi trong suốt đời sống sinh vật.", "Vì mọi cơ thể sống đều cấu tạo từ tế bào và mọi hoạt động sống diễn ra trong tế bào.", "Vì tế bào chỉ có ở thực vật, động vật bậc cao và tạo nên hình dạng bên ngoài cơ thể.", "Vì mọi tế bào đều có thể tự tồn tại độc lập ngoài môi trường mà không cần trao đổi chất."], "ans": 1, "exp": "Tế bào vừa là đơn vị cấu trúc, vừa là đơn vị chức năng của mọi cơ thể sống (thực hiện trao đổi chất, lớn lên, sinh sản...)."}, {"id": 28, "ch": 3, "lesson": "Bài 18", "q": "Nhận xét nào sau đây ĐÚNG khi nói về hình dạng và kích thước của các loại tế bào trong tự nhiên?", "opts": ["Tất cả các tế bào đều có kích thước hiển vi nên không thể quan sát bằng mắt thường.", "Mọi loại tế bào ở tất cả các sinh vật đều có hình cầu và kích thước giống hệt nhau.", "Chỉ có tế bào động vật mới có hình dạng khác nhau, còn tế bào thực vật đều giống nhau.", "Các loại tế bào có hình dạng và kích thước rất đa dạng, phù hợp với chức năng riêng mà chúng đảm nhận."], "ans": 3, "exp": "Tế bào có hình dạng và kích thước rất đa dạng (hình cầu, hình sao, hình đĩa, hình thoi...) để thích nghi với từng chức năng chuyên biệt."}, {"id": 29, "ch": 3, "lesson": "Bài 19", "q": "Ba thành phần cơ bản có ở hầu hết mọi loại tế bào là gì?", "opts": ["Thành tế bào, lục lạp và không bào lớn.", "Màng tế bào, thành tế bào và không bào.", "Màng tế bào, tế bào chất và nhân (hoặc vùng nhân).", "Màng nhân, lục lạp và chất diệp lục."], "ans": 2, "exp": "Mọi tế bào đều có 3 thành phần chính: màng tế bào, tế bào chất và nhân tế bào (ở sinh vật nhân thực) hoặc vùng nhân (ở sinh vật nhân sơ)."}, {"id": 30, "ch": 3, "lesson": "Bài 19", "q": "Chức năng chính của màng tế bào đối với tế bào sống là gì?", "opts": ["Bảo vệ tế bào và kiểm soát các chất đi vào, đi ra khỏi tế bào.", "Thực hiện quá trình quang hợp tạo ra chất hữu cơ nhờ ánh sáng.", "Quy định hình dạng cố định giúp tế bào thực vật luôn cứng cáp.", "Điều khiển trực tiếp mọi hoạt động sống và chứa vật chất di truyền."], "ans": 0, "exp": "Màng tế bào bao bọc bên ngoài tế bào chất, giúp bảo vệ và kiểm soát sự trao đổi chất giữa tế bào với môi trường."}, {"id": 31, "ch": 3, "lesson": "Bài 19", "q": "Khi quan sát dưới kính hiển vi, đặc điểm nào sau đây giúp phân biệt rõ tế bào thực vật với tế bào động vật?", "opts": ["Tế bào thực vật không có màng tế bào và nhân tế bào.", "Tế bào động vật có lục lạp để tự quang hợp tạo chất hữu cơ.", "Tế bào thực vật là tế bào nhân sơ nên chưa có màng nhân.", "Tế bào thực vật có thành tế bào và thường có lục lạp."], "ans": 3, "exp": "Tế bào thực vật có thành tế bào bằng cellulose định hình và lục lạp giúp quang hợp, còn tế bào động vật không có hai thành phần này."}, {"id": 32, "ch": 3, "lesson": "Bài 19", "q": "Điểm khác biệt cơ bản nhất giữa tế bào nhân sơ (như tế bào vi khuẩn) và tế bào nhân thực (như tế bào thực vật, động vật) là gì?", "opts": ["Tế bào nhân sơ có kích thước rất lớn, còn tế bào nhân thực có kích thước rất nhỏ.", "Tế bào nhân sơ chưa có màng nhân, còn tế bào nhân thực đã có màng nhân bao bọc.", "Tế bào nhân sơ không có tế bào chất, còn tế bào nhân thực có đầy đủ tế bào chất.", "Tế bào nhân sơ có lục lạp quang hợp, còn tế bào nhân thực không có màng tế bào."], "ans": 1, "exp": "Tế bào nhân sơ chưa có màng nhân bao bọc vật chất di truyền (chỉ có vùng nhân), còn tế bào nhân thực có nhân hoàn chỉnh được bao bọc bởi màng nhân."}, {"id": 33, "ch": 3, "lesson": "Bài 20", "q": "Một tế bào thực vật thực hiện phân chia liên tiếp 5 lần (giả sử mỗi lần phân chia 1 tế bào tạo ra 2 tế bào con và mọi tế bào con đều tiếp tục phân chia). Nhận xét nào sau đây ĐÚNG về kết quả của quá trình này?", "opts": ["Tổng số tế bào con tạo thành sau 5 lần phân chia là 5<sup>2</sup> = 25 tế bào.", "Tổng số tế bào con tạo thành sau 5 lần phân chia là 5 · 2 = 10 tế bào.", "Tổng số tế bào con tạo thành sau 5 lần phân chia là 2<sup>5</sup> = 32 tế bào.", "Tổng số tế bào con tạo thành sau 5 lần phân chia là 2<sup>4</sup> = 16 tế bào."], "ans": 2, "exp": "Sau n lần phân chia từ 1 tế bào ban đầu, số tế bào con tạo thành là 2<sup>n</sup>. Với n = 5, ta có 2<sup>5</sup> = 32 tế bào."}, {"id": 34, "ch": 3, "lesson": "Bài 20", "q": "Từ 2 tế bào ban đầu giống nhau, sau 3 lần phân chia liên tiếp (mỗi lần 1 tế bào tách thành 2 tế bào con), nhận xét nào sau đây ĐÚNG?", "opts": ["Tổng số tế bào thu được sau 3 lần phân chia là 5 tế bào.", "Tổng số tế bào thu được sau 3 lần phân chia là 8 tế bào.", "Tổng số tế bào thu được sau 3 lần phân chia là 6 tế bào.", "Tổng số tế bào thu được sau 3 lần phân chia là 16 tế bào."], "ans": 3, "exp": "Mỗi tế bào sau 3 lần phân chia tạo ra 2<sup>3</sup> = 8 tế bào; vậy 2 tế bào ban đầu sẽ tạo thành 2 · 8 = 16 tế bào."}, {"id": 35, "ch": 3, "lesson": "Bài 20", "q": "Khi giải thích vì sao tế bào con sau khi phân chia cần trải qua giai đoạn lớn lên trước khi bước vào lần phân chia tiếp theo, nhận xét nào sau đây ĐÚNG?", "opts": ["Tế bào con mới hình thành chưa có màng tế bào nên cần lớn lên để tạo màng mới.", "Tế bào con cần lớn lên để tách bỏ bớt tế bào chất giúp dễ dàng thực hiện phân chia.", "Tế bào con cần lớn lên để chuyển hóa thành cơ quan mới trước khi ngừng trao đổi chất.", "Tế bào con mới hình thành còn nhỏ nên cần lớn lên để đủ vật chất, năng lượng cho lần phân chia sau."], "ans": 3, "exp": "Nếu phân chia liên tục mà không lớn lên, tế bào con sẽ ngày càng nhỏ đi và thiếu vật chất, năng lượng để duy trì sự sống."}, {"id": 36, "ch": 3, "lesson": "Bài 20", "q": "Khi tìm hiểu ý nghĩa của sự lớn lên và sinh sản của tế bào đối với cơ thể sinh vật, nhận xét nào sau đây KHÔNG ĐÚNG?", "opts": ["Chỉ làm tăng kích thước của từng tế bào mà không tạo ra thêm tế bào mới.", "Giúp tái tạo, bù đắp các tế bào bị tổn thương khi cơ thể có vết trầy xước.", "Giúp thay thế các tế bào già và các tế bào chết hằng ngày trong cơ thể.", "Giúp cơ thể sinh vật lớn lên nhờ sự gia tăng cả về kích thước lẫn số lượng tế bào."], "ans": 0, "exp": "Sự lớn lên và sinh sản của tế bào giúp cơ thể lớn lên, thay thế tế bào già chết và tái tạo tế bào bị tổn thương; 3 nhận xét còn lại đều đúng."}, {"id": 37, "ch": 4, "lesson": "Bài 22", "q": "Dấu hiệu nào sau đây giúp khẳng định một cây lúa đang mọc trên ruộng là cơ thể sống, còn chiếc xe đạp là vật không sống?", "opts": ["Cây lúa có màu xanh diệp lục và thân mềm dẻo, còn chiếc xe đạp được làm từ kim loại cứng.", "Cây lúa có khả năng hô hấp, bài tiết, sinh trưởng, sinh sản và cảm ứng, còn chiếc xe đạp thì không.", "Cây lúa cần được trồng trên đất ẩm ngoài đồng ruộng, còn chiếc xe đạp chỉ đặt trên mặt đường.", "Cây lúa luôn đứng yên tại một vị trí cố định, còn chiếc xe đạp có thể di chuyển nhanh hơn."], "ans": 1, "exp": "Cơ thể sống có khả năng thực hiện 6 quá trình sống cơ bản: cảm ứng và vận động; dinh dưỡng; hô hấp; bài tiết; sinh trưởng; sinh sản."}, {"id": 38, "ch": 4, "lesson": "Bài 22", "q": "Theo SGK Khoa học tự nhiên 6, nhóm sinh vật nào sau đây chỉ gồm các cơ thể đơn bào?", "opts": ["Trùng roi xanh, cây quất, con cua đồng.", "Nấm rơm, cây hoa mai, con bướm.", "Trùng biến hình, trùng giày, nấm men.", "Vi khuẩn <i>E. coli</i>, cây phượng, con ếch đồng."], "ans": 2, "exp": "Vi khuẩn, nấm men, trùng biến hình, trùng giày, trùng roi xanh, tảo lục đơn bào là các cơ thể đơn bào; cây cối, động vật lớn và nấm rơm là cơ thể đa bào."}, {"id": 39, "ch": 4, "lesson": "Bài 22", "q": "Phát biểu nào sau đây ĐÚNG khi so sánh cơ thể đơn bào và cơ thể đa bào?", "opts": ["Cơ thể đơn bào có cấu tạo phức tạp, còn cơ thể đa bào luôn có kích thước hiển vi.", "Cơ thể đơn bào chỉ có ở động vật, còn cơ thể đa bào chỉ có ở thực vật và nấm.", "Cơ thể đơn bào không tự trao đổi chất được, còn cơ thể đa bào tự thực hiện mọi quá trình sống.", "Cơ thể đơn bào gồm 1 tế bào thực hiện mọi chức năng sống, còn cơ thể đa bào gồm nhiều tế bào phối hợp."], "ans": 3, "exp": "Ở cơ thể đơn bào, 1 tế bào đảm nhận toàn bộ hoạt động sống; ở cơ thể đa bào, nhiều tế bào phân hóa thành mô, cơ quan cùng phối hợp."}, {"id": 40, "ch": 4, "lesson": "Bài 23", "q": "Trong cơ thể đa bào, một nhóm các tế bào giống nhau về hình dạng, cấu tạo và cùng thực hiện một chức năng nhất định được gọi là gì?", "opts": ["Mô.", "Cơ quan.", "Cơ thể.", "Hệ cơ quan."], "ans": 0, "exp": "Mô là tập hợp các tế bào giống nhau về hình dạng và cùng thực hiện một chức năng nhất định (ví dụ: mô biểu bì, mô cơ, mô mạch rây, mô mạch gỗ)."}, {"id": 41, "ch": 4, "lesson": "Bài 23", "q": "Thứ tự đúng các cấp độ tổ chức của cơ thể đa bào theo chiều từ phức tạp đến đơn giản là", "opts": ["Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể.", "Hệ cơ quan → Cơ thể → Cơ quan → Mô → Tế bào.", "Cơ thể → Hệ cơ quan → Cơ quan → Mô → Tế bào.", "Cơ thể → Cơ quan → Hệ cơ quan → Tế bào → Mô."], "ans": 2, "exp": "Sắp xếp các cấp độ tổ chức từ phức tạp đến đơn giản: Cơ thể → Hệ cơ quan → Cơ quan → Mô → Tế bào."}, {"id": 42, "ch": 4, "lesson": "Bài 23", "q": "Ở thực vật có hoa (như cây cà chua, cây đậu), các bộ phận như rễ, thân, lá, hoa, quả thuộc cấp độ tổ chức nào của cơ thể đa bào?", "opts": ["Cơ quan.", "Tế bào.", "Hệ cơ quan.", "Mô."], "ans": 0, "exp": "Rễ, thân, lá, hoa, quả đều được cấu tạo từ nhiều loại mô khác nhau (mô biểu bì, mô mạch gỗ, mô mạch rây...) cùng thực hiện một chức năng nên là các cơ quan."}, {"id": 43, "ch": 4, "lesson": "Bài 23", "q": "Ở cơ thể thực vật có hoa, các cơ quan được tổ chức thành hai hệ cơ quan chính nào sau đây?", "opts": ["Hệ vận động và hệ bài tiết.", "Hệ tiêu hóa và hệ tuần hoàn.", "Hệ thần kinh và hệ hô hấp.", "Hệ rễ và hệ chồi."], "ans": 3, "exp": "Cơ thể thực vật có hoa gồm 2 hệ cơ quan chính là hệ rễ (nằm dưới đất) và hệ chồi (gồm thân, lá, hoa, quả)."}, {"id": 44, "ch": 4, "lesson": "Bài 23", "q": "Ở cơ thể người, mũi, khí quản và hai lá phổi cùng phối hợp hoạt động để thực hiện quá trình trao đổi khí với môi trường. Tập hợp các cơ quan này tạo thành", "opts": ["một hệ cơ quan.", "một cơ quan.", "một loại mô.", "một cơ thể hoàn chỉnh."], "ans": 0, "exp": "Nhiều cơ quan cùng phối hợp thực hiện một quá trình sống nhất định tạo nên hệ cơ quan (hệ hô hấp, hệ tiêu hóa, hệ tuần hoàn...)."}, {"id": 45, "ch": 5, "lesson": "Bài 25", "q": "Việc sắp xếp sách vở, dụng cụ học tập trong cặp sách thành từng ngăn cũng như việc các nhà khoa học phân loại thế giới sống thành các nhóm theo trật tự nhất định có ý nghĩa chính nào sau đây?", "opts": ["Giúp gom tất cả sinh vật sống chung một môi trường vào thành một loài duy nhất.", "Giúp dễ dàng nhận diện, tìm kiếm sinh vật và thấy rõ mối quan hệ họ hàng giữa chúng.", "Giúp thay thế hoàn toàn tên gọi thông thường của mọi loài trong đời sống hằng ngày.", "Giúp kiểm soát số lượng cá thể và hạn chế sự sinh sản của các loài sinh vật tự nhiên."], "ans": 1, "exp": "Phân loại sinh học giúp xác định vị trí của từng loài, dễ tìm kiếm và làm rõ mức độ giống nhau, quan hệ họ hàng giữa các loài."}, {"id": 46, "ch": 5, "lesson": "Bài 25", "q": "Trong hệ thống phân loại sinh vật, bậc phân loại nào có số lượng loài lớn nhất và chứa tất cả các bậc còn lại?", "opts": ["Ngành.", "Giới.", "Họ.", "Loài."], "ans": 1, "exp": "Thứ tự 7 bậc phân loại từ lớn đến nhỏ là: Giới → Ngành → Lớp → Bộ → Họ → Giống (hoặc Chi) → Loài; Giới là bậc lớn nhất."}, {"id": 47, "ch": 5, "lesson": "Bài 25", "q": "Hai loài sinh vật được xếp chung vào một giống (ví dụ loài sư tử <i>Panthera leo</i> và loài hổ <i>Panthera tigris</i> cùng thuộc giống <i>Panthera</i>) sẽ có đặc điểm như thế nào so với hai loài chỉ xếp chung một lớp?", "opts": ["Có ít đặc điểm chung hơn và quan hệ họ hàng xa hơn.", "Có số lượng loài nhiều hơn và phạm vi phân bố rộng hơn.", "Có đặc điểm cấu tạo và hình dạng giống hệt nhau về mọi mặt.", "Có nhiều đặc điểm giống nhau hơn và quan hệ họ hàng gần gũi hơn."], "ans": 3, "exp": "Trong phân loại sinh học (động vật gọi là “giống”, thực vật gọi là “chi”), bậc phân loại càng nhỏ thì các loài càng có nhiều đặc điểm giống nhau và quan hệ họ hàng càng gần."}, {"id": 48, "ch": 5, "lesson": "Bài 25", "q": "Theo hệ thống phân loại năm giới của Whittaker trong SGK KHTN 6, sinh vật nào sau đây thuộc giới Khởi sinh?", "opts": ["Cây hoa sen và cây lúa nước.", "Nấm rơm và nấm linh chi.", "Vi khuẩn lao và vi khuẩn tả.", "Trùng roi xanh và trùng giày."], "ans": 2, "exp": "Giới Khởi sinh gồm các sinh vật đơn bào, nhân sơ (điển hình là các loài vi khuẩn); trùng roi, trùng giày thuộc giới Nguyên sinh."}, {"id": 49, "ch": 5, "lesson": "Bài 25", "q": "Theo quy tắc đặt tên khoa học (danh pháp hai phần) trong sinh học, cách viết tên khoa học nào sau đây đúng quy chuẩn đối với loài ong mật châu Á?", "opts": ["Ong mật châu Á (chữ đứng).", "APIS CERANA (chữ đứng).", "<i>Apis cerana</i> (chữ nghiêng).", "<i>apis Cerana</i> (chữ nghiêng)."], "ans": 2, "exp": "Tên khoa học là tên kép viết nghiêng gồm 2 từ: từ thứ nhất là tên giống (chi) viết hoa chữ cái đầu, từ thứ hai là tên loài viết thường."}, {"id": 50, "ch": 5, "lesson": "Bài 26", "q": "Đặc điểm cốt lõi khi xây dựng một khóa lưỡng phân để phân loại nhóm sinh vật là gì?", "opts": ["Ở mỗi bước, dựa vào một cặp đặc điểm đối lập để chia sinh vật thành 2 nhánh cho đến khi tách riêng từng loài.", "Sắp xếp tên các loài sinh vật theo thứ tự bảng chữ cái tiếng Việt từ A đến Z để dễ tra cứu khi cần thiết.", "Ở mỗi bước, phân chia nhóm sinh vật thành 5 nhánh lớn tương ứng với 5 giới sinh vật trong tự nhiên.", "Chỉ dựa vào màu sắc và kích thước bên ngoài của sinh vật để gom các loài giống nhau vào cùng một nhóm."], "ans": 0, "exp": "Khóa lưỡng phân luôn tách đôi (2 nhánh) tại mỗi bước dựa trên hai đặc điểm đối lập nhau cho tới khi xác định từng đối tượng."}, {"id": 51, "ch": 5, "lesson": "Bài 26", "q": "Cho 4 loài sinh vật: con thỏ, con cá chép, con chim bồ câu và cây hoa sen. Ở bước 1 của khóa lưỡng phân, cặp đặc điểm đối lập nào sau đây giúp tách riêng cây hoa sen ra khỏi 3 loài còn lại ngay lập tức?", "opts": ["Có lông vũ / Không có lông vũ.", "Có vây bơi / Không có vây bơi.", "Sống ở trên cạn / Sống ở dưới nước.", "Có khả năng quang hợp / Không có khả năng quang hợp."], "ans": 3, "exp": "Chỉ có cây hoa sen là thực vật có khả năng quang hợp; 3 loài còn lại đều là động vật nên cặp đặc điểm này tách ngay cây hoa sen ở bước 1."}, {"id": 52, "ch": 5, "lesson": "Bài 26", "q": "Trong một khóa lưỡng phân phân loại 4 loài động vật (con cá rô, con lươn, con nhện nhà, con cua đồng), bước 1 chia thành: (1a) Cơ thể không có chân (cá rô, lươn) và (1b) Cơ thể có chân (nhện nhà, cua đồng). Ở bước tiếp theo, cặp đặc điểm đối lập nào dùng để tách riêng con cá rô và con lươn?", "opts": ["Có 8 chân / Có 10 chân.", "Sống ở nước / Sống trên cạn.", "Có vảy / Không có vảy.", "Có xương sống / Không có xương sống."], "ans": 2, "exp": "Trong sơ đồ khóa lưỡng phân, nhóm không có chân được tách tiếp thành cá rô (có vảy) và lươn (không có vảy)."}, {"id": 53, "ch": 5, "lesson": "Bài 27", "q": "Khi quan sát cấu tạo một tế bào vi khuẩn điển hình, thành phần nào sau đây KHÔNG có ở tế bào vi khuẩn?", "opts": ["Vùng nhân.", "Màng nhân.", "Thành tế bào.", "Màng tế bào."], "ans": 1, "exp": "Vi khuẩn là sinh vật đơn bào nhân sơ, cấu tạo gồm thành tế bào, màng tế bào, tế bào chất và vùng nhân, chưa có màng nhân hoàn chỉnh."}, {"id": 54, "ch": 5, "lesson": "Bài 27", "q": "Dựa vào hình thái quan sát dưới kính hiển vi, ba hình dạng phổ biến của vi khuẩn là gì?", "opts": ["Hình thoi, hình đĩa và hình đa giác.", "Hình que, hình xoắn và hình cầu.", "Hình vuông, hình tam giác và hình thoi.", "Hình ngôi sao, hình sợi và hình đĩa."], "ans": 1, "exp": "Vi khuẩn có 3 hình dạng phổ biến là hình que (trực khuẩn), hình xoắn (xoắn khuẩn) và hình cầu (cầu khuẩn)."}, {"id": 55, "ch": 5, "lesson": "Bài 27", "q": "Nhóm bệnh nào sau đây ở người đều do vi khuẩn gây ra (theo SGK KHTN 6)?", "opts": ["Bệnh hắc lào, lang ben, nấm da.", "Bệnh sởi, bệnh quai bị, COVID-19.", "Bệnh lao phổi, bệnh tả, bệnh uốn ván.", "Cúm mùa, sốt xuất huyết, thủy đậu."], "ans": 2, "exp": "Lao phổi, tả, uốn ván là các bệnh do vi khuẩn gây ra (hắc lào, lang ben, nấm da do nấm; các nhóm bệnh còn lại do virus)."}, {"id": 56, "ch": 5, "lesson": "Bài 27", "q": "Trong tự nhiên, nhóm vi khuẩn sống trong đất có vai trò phân giải xác sinh vật và chất thải động vật giúp mang lại lợi ích nào?", "opts": ["Làm sạch môi trường và chuyển hóa chất hữu cơ thành chất dinh dưỡng cho cây hấp thụ.", "Thực hiện quang hợp trực tiếp trong đất để tạo ra nhiều khí oxygen cho rễ cây hô hấp.", "Tạo ra lớp màng không thấm nước giúp giữ nước mưa luôn ngập úng trên mặt ruộng.", "Kết dính các hạt cát nhỏ thành đá vôi để rễ cây bám chắc vào lòng đất khi có gió lớn."], "ans": 0, "exp": "Vi khuẩn phân giải chuyển hóa xác sinh vật và chất thải thành chất dinh dưỡng cho cây."}, {"id": 57, "ch": 5, "lesson": "Bài 27", "q": "Vào những ngày thời tiết nắng nóng, canh, thịt kho hoặc cá kho để ở nhiệt độ phòng quá lâu thường xuất hiện váng đục và có mùi chua, ôi thiu. Nhận xét nào sau đây ĐÚNG khi giải thích hiện tượng này?", "opts": ["Do trời nắng nóng làm nước trong thức ăn bay hơi nhanh, khiến dầu mỡ và gia vị biến đổi thành lớp váng có mùi chua.", "Do thức ăn để lâu bên ngoài bị nguội đi, mất hết độ tươi ngon và tự biến chất tạo ra mùi ôi thiu.", "Do đậy kín nắp nồi lúc thức ăn còn nóng khiến hơi nước đọng trên nắp rơi ngược xuống, làm thức ăn nhanh bị chua và nổi váng.", "Ở nhiệt độ phòng ấm nóng, các vi khuẩn bám vào thức ăn, sinh sản nhanh và phân giải chất hữu cơ tạo mùi chua, ôi thiu."], "ans": 3, "exp": "Trong môi trường ấm nóng, vi khuẩn (cùng một số nấm mốc) sinh sản nhanh, phân giải chất hữu cơ trong thức ăn tạo váng đục, mùi chua, ôi thiu; ăn phải dễ gây ngộ độc."}, {"id": 58, "ch": 5, "lesson": "Bài 27", "q": "Để bảo quản thức ăn nấu chín và giữ vệ sinh an toàn thực phẩm trong gia đình nhằm hạn chế thức ăn bị ôi thiu, nhận xét nào sau đây KHÔNG ĐÚNG?", "opts": ["Nên để thức ăn nguội bớt rồi đậy kín, bảo quản trong ngăn mát tủ lạnh và đun sôi kĩ lại trước khi dùng.", "Nên đậy kín nắp thức ăn ngay khi vừa nấu xong còn nóng rồi để ở nhiệt độ phòng cho giữ ấm lâu.", "Cần rửa tay sạch bằng xà phòng trước khi chế biến, trước khi ăn và vệ sinh sạch sẽ dụng cụ nấu nướng.", "Cần dùng đũa, muỗng sạch khi gắp thức ăn và che đậy cẩn thận để tránh ruồi nhặng, bụi bẩn, vi khuẩn xâm nhập."], "ans": 1, "exp": "Đậy kín thức ăn khi còn quá nóng làm đọng hơi nước và giữ nhiệt ấm lâu, tạo điều kiện cho vi khuẩn sinh sản nhanh, phân giải chất hữu cơ làm thức ăn dễ bị ôi thiu; 3 nhận xét còn lại đều đúng."}, {"id": 59, "ch": 5, "lesson": "Bài 28", "q": "Khi tìm hiểu quy trình làm sữa chua tại nhà, nhận xét nào sau đây KHÔNG ĐÚNG?", "opts": ["Sau khi đun sôi nước, cần để nguội xuống khoảng 50 °C rồi mới cho sữa chua cái vào khuấy đều.", "Vi khuẩn lên men lactic có trong sữa chua cái giúp chuyển hóa đường trong sữa tạo vị chua dịu và làm sữa đông đặc sánh mịn.", "Sau khi rót hỗn hợp vào các lọ thủy tinh sạch, cần đặt vào thùng xốp đậy nắp giữ ấm trong khoảng 10 – 12 giờ rồi bảo quản trong tủ lạnh.", "Nên đổ trực tiếp hộp sữa chua cái vào nồi sữa ngay lúc sữa vừa đun sôi ở 100 °C để vi khuẩn hoạt động mạnh hơn."], "ans": 3, "exp": "Theo quy trình làm sữa chua (SGK KHTN 6), cần pha sữa chua cái ở khoảng 50 °C và ủ ấm 10 – 12 giờ; nếu đổ vào sữa sôi 100 °C sẽ làm chết vi khuẩn lactic."}, {"id": 60, "ch": 5, "lesson": "Bài 28", "q": "Bạn Nam thực hành làm sữa chua tại nhà nhưng sau thời gian ủ thấy sữa vẫn lỏng, không đông đặc và không có vị chua dịu. Nhận xét nào sau đây ĐÚNG về nguyên nhân gây ra hiện tượng này?", "opts": ["Bạn Nam đã dùng sữa tươi không đường thay vì sữa tươi có đường để pha hỗn hợp.", "Bạn Nam đã cho sữa chua cái vào lúc sữa còn quá nóng hoặc nhiệt độ ủ quá thấp.", "Bạn Nam đã đậy kín nắp các lọ thủy tinh trước khi xếp vào thùng xốp để ủ ấm.", "Bạn Nam đã khuấy nhẹ tay hỗn hợp sữa và sữa chua cái nên không tạo bọt khí."], "ans": 1, "exp": "Nhiệt độ quá cao làm chết vi khuẩn lactic, còn nhiệt độ ủ quá thấp khiến vi khuẩn không hoạt động mạnh, dẫn đến sữa không lên men và không đông đặc."}];
+
+  // Safe localStorage wrapper (handles restricted WebViews / Safari private mode)
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : [],
+          wrong: Array.isArray(parsed.wrong) ? parsed.wrong : []
+        };
+      }
+    } catch (e) {}
+    return { mastered: [], wrong: [] };
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (e) {}
+  }
+
+  let progress = loadProgress();
+
+  // Session state
+  let session = {
+    mode: "",       // "exam" | "all" | "wrong" | "chapter"
+    chapterId: null,
+    label: "",
+    items: [],      // [{ qObj, shuffledOpts: [{text, isCorrect}], chosenIdx: null|0..3, expOpen: false }]
+    index: 0
+  };
+
+  // DOM refs
+  const viewHome = document.getElementById("view-home");
+  const viewQuiz = document.getElementById("view-quiz");
+  const viewResult = document.getElementById("view-result");
+  const toastEl = document.getElementById("toast");
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function stripTags(html) {
+    return html.replace(/<[^>]*>/g, "");
+  }
+
+  function showView(name) {
+    viewHome.classList.toggle("hidden", name !== "home");
+    viewQuiz.classList.toggle("hidden", name !== "quiz");
+    viewResult.classList.toggle("hidden", name !== "result");
+    window.scrollTo(0, 0);
+  }
+
+  // ================= RENDER HOME =================
+  function renderHome() {
+    document.getElementById("home-mastered").textContent = progress.mastered.length;
+    document.getElementById("home-wrong-pill").textContent = progress.wrong.length + " câu sai";
+
+    const list = document.getElementById("chapter-list");
+    list.innerHTML = "";
+    CHAPTERS.forEach(ch => {
+      const chQs = QUESTIONS.filter(q => q.ch === ch.id);
+      const total = chQs.length;
+      const done = chQs.filter(q => progress.mastered.includes(q.id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chap-card";
+      btn.innerHTML = `
+        <div class="chap-title">${ch.title}</div>
+        <div class="chap-sub">${ch.sub}</div>
+        <div class="chap-divider"></div>
+        <div class="chap-bottom">
+          <div class="chap-prog-wrap">
+            <div class="chap-prog-text">Hoàn thành: ${done}/${total} (${pct}%)</div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="chap-arrow">→</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => startSession("chapter", ch.id));
+      list.appendChild(btn);
+    });
+
+    showView("home");
+  }
+
+  // ================= START SESSION =================
+  function buildItem(qObj) {
+    const tagged = qObj.opts.map((text, idx) => ({
+      text,
+      isCorrect: idx === qObj.ans
+    }));
+    return {
+      qObj,
+      shuffledOpts: shuffle(tagged),
+      chosenIdx: null,
+      expOpen: false
+    };
+  }
+
+  function startSession(mode, chapterId) {
+    let pool = [];
+    let label = "";
+    if (mode === "exam") {
+      const count = Math.min(28, QUESTIONS.length);
+      pool = shuffle(QUESTIONS).slice(0, count);
+      label = "Thi thử " + count + " câu";
+    } else if (mode === "all") {
+      pool = QUESTIONS.slice();
+      label = "Toàn bộ 60 câu";
+    } else if (mode === "wrong") {
+      pool = QUESTIONS.filter(q => progress.wrong.includes(q.id));
+      if (pool.length === 0) {
+        showToast("Chưa có câu sai nào để luyện lại.");
+        return;
+      }
+      label = "Câu sai (" + pool.length + ")";
+    } else if (mode === "chapter") {
+      const ch = CHAPTERS.find(c => c.id === chapterId);
+      pool = QUESTIONS.filter(q => q.ch === chapterId);
+      label = ch ? ch.short : "Ôn chương";
+    }
+
+    session = {
+      mode,
+      chapterId: chapterId || null,
+      label,
+      items: pool.map(buildItem),
+      index: 0
+    };
+
+    showView("quiz");
+    renderQuestion();
+  }
+
+  // ================= RENDER QUESTION =================
+  function renderQuestion() {
+    const total = session.items.length;
+    const idx = session.index;
+    const item = session.items[idx];
+    const q = item.qObj;
+
+    // Score in current session
+    const correctCount = session.items.filter(it =>
+      it.chosenIdx !== null && it.shuffledOpts[it.chosenIdx].isCorrect
+    ).length;
+
+    document.getElementById("quiz-mode-label").textContent = session.label;
+    document.getElementById("quiz-count").textContent = "Câu " + (idx + 1) + "/" + total;
+    document.getElementById("quiz-score").textContent = "Đúng: " + correctCount;
+    document.getElementById("quiz-prog-fill").style.width = (((idx + 1) / total) * 100) + "%";
+
+    document.getElementById("q-badge").textContent = "Câu " + q.id + " – " + q.lesson;
+
+    // Status pill (right)
+    const statusEl = document.getElementById("q-status");
+    statusEl.className = "pill";
+    if (item.chosenIdx !== null) {
+      const ok = item.shuffledOpts[item.chosenIdx].isCorrect;
+      if (ok) {
+        statusEl.classList.add("pill-green");
+        statusEl.textContent = "Đã thuộc";
+      } else {
+        statusEl.classList.add("pill-gray");
+        statusEl.textContent = "Cần ôn lại";
+      }
+    } else if (progress.wrong.includes(q.id)) {
+      statusEl.classList.add("pill-gray");
+      statusEl.textContent = "Cần ôn lại";
+    } else if (progress.mastered.includes(q.id)) {
+      statusEl.classList.add("pill-green");
+      statusEl.textContent = "Đã thuộc";
+    } else {
+      statusEl.classList.add("hidden");
+    }
+
+    // Smart auto-compact based on total text length
+    const qCard = document.getElementById("q-card");
+    qCard.classList.remove("compact-sm", "compact-xs");
+    const totalChars = stripTags(q.q).length +
+      item.shuffledOpts.reduce((acc, o) => acc + stripTags(o.text).length, 0);
+    if (totalChars > 390) {
+      qCard.classList.add("compact-xs");
+    } else if (totalChars > 270) {
+      qCard.classList.add("compact-sm");
+    }
+
+    document.getElementById("q-text").innerHTML = q.q;
+
+    // Options
+    const grid = document.getElementById("options-grid");
+    grid.innerHTML = "";
+    const answered = item.chosenIdx !== null;
+    const correctDisplayIdx = item.shuffledOpts.findIndex(o => o.isCorrect);
+
+    item.shuffledOpts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.disabled = answered;
+
+      let tagText = "";
+      if (answered) {
+        if (opt.isCorrect) {
+          btn.classList.add("is-correct");
+          tagText = "Đúng";
+        } else if (i === item.chosenIdx) {
+          btn.classList.add("is-wrong");
+          tagText = "Sai";
+        } else {
+          btn.classList.add("is-muted");
+        }
+      }
+
+      btn.innerHTML = `
+        <span class="opt-letter">${LETTERS[i]}</span>
+        <span class="opt-body">${opt.text}</span>
+        <span class="opt-tag">${tagText}</span>
+      `;
+      if (!answered) {
+        btn.addEventListener("click", () => handleChoose(i));
+      }
+      grid.appendChild(btn);
+    });
+
+    // Feedback box (collapsed explanation by default)
+    const fbBox = document.getElementById("feedback-box");
+    const fbMsg = document.getElementById("fb-msg");
+    const btnExp = document.getElementById("btn-exp");
+    const fbBody = document.getElementById("fb-exp-body");
+
+    if (answered) {
+      const isRight = item.shuffledOpts[item.chosenIdx].isCorrect;
+      fbBox.classList.remove("hidden", "fb-ok", "fb-err");
+      fbBox.classList.add(isRight ? "fb-ok" : "fb-err");
+      fbMsg.textContent = isRight
+        ? "Đúng."
+        : "Chưa đúng. Đáp án đúng là " + LETTERS[correctDisplayIdx] + ".";
+      fbBody.innerHTML = q.exp;
+      fbBody.classList.toggle("open", item.expOpen);
+      btnExp.textContent = item.expOpen ? "Ẩn giải thích" : "Xem giải thích";
+    } else {
+      fbBox.classList.add("hidden");
+      fbBody.classList.remove("open");
+    }
+
+    // Bottom navigation pair (always shown)
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    btnPrev.disabled = (idx === 0);
+    if (idx === total - 1) {
+      btnNext.textContent = "Xem kết quả";
+      btnNext.classList.add("is-finish");
+    } else {
+      btnNext.textContent = "Sau →";
+      btnNext.classList.remove("is-finish");
+    }
+  }
+
+  function handleChoose(optIdx) {
+    const item = session.items[session.index];
+    if (item.chosenIdx !== null) return;
+    item.chosenIdx = optIdx;
+    item.expOpen = false;
+
+    const qId = item.qObj.id;
+    const isRight = item.shuffledOpts[optIdx].isCorrect;
+    if (isRight) {
+      if (!progress.mastered.includes(qId)) progress.mastered.push(qId);
+      progress.wrong = progress.wrong.filter(id => id !== qId);
+    } else {
+      if (!progress.wrong.includes(qId)) progress.wrong.push(qId);
+      progress.mastered = progress.mastered.filter(id => id !== qId);
+    }
+    saveProgress();
+    renderQuestion();
+  }
+
+  // ================= RESULT VIEW =================
+  function renderResult() {
+    const total = session.items.length;
+    const answeredCount = session.items.filter(it => it.chosenIdx !== null).length;
+    const correctCount = session.items.filter(it =>
+      it.chosenIdx !== null && it.shuffledOpts[it.chosenIdx].isCorrect
+    ).length;
+    const pct = total ? Math.round((correctCount / total) * 100) : 0;
+
+    document.getElementById("res-mode").textContent = "KẾT QUẢ • " + session.label.toUpperCase();
+
+    if (session.mode === "exam") {
+      const score10 = ((correctCount / total) * 10).toFixed(2).replace(".", ",");
+      document.getElementById("res-score-big").textContent = score10 + " điểm";
+      document.getElementById("res-sub").textContent =
+        "Đúng " + correctCount + "/" + total + " câu (" + pct + "%)" +
+        (answeredCount < total ? " • Chưa chọn " + (total - answeredCount) + " câu" : "");
+    } else {
+      document.getElementById("res-score-big").textContent = correctCount + "/" + total;
+      document.getElementById("res-sub").textContent =
+        "Tỉ lệ đúng: " + pct + "%" +
+        (answeredCount < total ? " • Chưa chọn " + (total - answeredCount) + " câu" : "");
+    }
+
+    const wrongItems = session.items.filter(it =>
+      it.chosenIdx !== null && !it.shuffledOpts[it.chosenIdx].isCorrect
+    );
+
+    const btnResWrong = document.getElementById("btn-res-wrong");
+    btnResWrong.classList.toggle("hidden", progress.wrong.length === 0);
+
+    const wrongTitle = document.getElementById("res-wrong-title");
+    const wrongList = document.getElementById("res-wrong-list");
+    wrongList.innerHTML = "";
+
+    if (wrongItems.length > 0) {
+      wrongTitle.classList.remove("hidden");
+      wrongItems.forEach(it => {
+        const q = it.qObj;
+        const correctOpt = it.shuffledOpts.find(o => o.isCorrect);
+        const card = document.createElement("div");
+        card.className = "card wrong-item";
+        card.innerHTML = `
+          <span class="pill pill-blue">Câu ${q.id} – ${q.lesson}</span>
+          <div class="wrong-q">${q.q}</div>
+          <div class="wrong-ans">Đáp án đúng: ${correctOpt.text}</div>
+          <div class="wrong-exp">${q.exp}</div>
+        `;
+        wrongList.appendChild(card);
+      });
+    } else {
+      wrongTitle.classList.add("hidden");
+    }
+
+    showView("result");
+  }
+
+  // ================= EVENT BINDINGS =================
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    if (confirm("Đặt lại toàn bộ tiến độ đã chinh phục và danh sách câu sai?")) {
+      progress = { mastered: [], wrong: [] };
+      saveProgress();
+      renderHome();
+      showToast("Đã đặt lại tiến độ.");
+    }
+  });
+
+  document.getElementById("btn-mode-exam").addEventListener("click", () => startSession("exam"));
+  document.getElementById("btn-mode-all").addEventListener("click", () => startSession("all"));
+  document.getElementById("btn-mode-wrong").addEventListener("click", () => startSession("wrong"));
+
+  document.getElementById("btn-quiz-home").addEventListener("click", renderHome);
+
+  document.getElementById("btn-exp").addEventListener("click", () => {
+    const item = session.items[session.index];
+    item.expOpen = !item.expOpen;
+    document.getElementById("fb-exp-body").classList.toggle("open", item.expOpen);
+    document.getElementById("btn-exp").textContent = item.expOpen ? "Ẩn giải thích" : "Xem giải thích";
+  });
+
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    if (session.index > 0) {
+      session.index--;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    }
+  });
+
+  document.getElementById("btn-next").addEventListener("click", () => {
+    if (session.index < session.items.length - 1) {
+      session.index++;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    } else {
+      renderResult();
+    }
+  });
+
+  document.getElementById("btn-res-retry").addEventListener("click", () => {
+    startSession(session.mode, session.chapterId);
+  });
+  document.getElementById("btn-res-wrong").addEventListener("click", () => {
+    startSession("wrong");
+  });
+  document.getElementById("btn-res-home").addEventListener("click", renderHome);
+
+  // Init
+  renderHome();
+})();
+</script>
+</body>
+</html>
